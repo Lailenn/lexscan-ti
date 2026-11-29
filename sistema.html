@@ -175,7 +175,6 @@ table{font-size:13px}th,td{padding:8px 4px}
 .chk li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#fff;margin-top:1px}
 .chk .ok i{background:var(--grndot)}.chk .pa i{background:var(--ambdot);color:var(--ink)}.chk .no i{background:var(--red)}
 .chk small{display:block;color:var(--mute);font-size:12.5px}
-.recs{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -265,10 +264,11 @@ table{font-size:13px}th,td{padding:8px 4px}
 <div class="card"><h2>Progreso del análisis</h2>
 <div class="bar"><i></i></div><p style="font-size:13px;color:var(--mute)">Tiempo estimado: menos de 4 minutos</p>
 <ol class="plist">
-<li><span class="n">1</span><div><b>Extrayendo texto</b><small style="display:block;color:var(--mute)">14 páginas · 23 cláusulas detectadas</small></div></li>
-<li><span class="n">2</span><div><b>Enmascarando datos personales</b><small style="display:block;color:var(--mute)">7 datos ocultados: nombres, DUI, NIT, cuenta bancaria</small></div></li>
-<li><span class="n">3</span><div><b>Clasificando cláusulas</b><small style="display:block;color:var(--mute)">Responsabilidad, datos, propiedad intelectual, SLA…</small></div></li>
-<li><span class="n">4</span><div><b>Evaluando riesgos</b><small style="display:block;color:var(--mute)">Comparando con lista de cláusulas mínimas y base legal</small></div></li>
+<li><span class="n">1</span><div><b>Extrayendo texto (OCR si es escaneado)</b><small style="display:block;color:var(--mute)">14 páginas · 23 cláusulas · partes, fechas, montos y plazos identificados</small></div></li>
+<li><span class="n">2</span><div><b>Enmascarando datos personales</b><small style="display:block;color:var(--mute)">7 datos ocultados: nombres, DUI, NIT, firmas y cuenta bancaria</small></div></li>
+<li><span class="n">3</span><div><b>Clasificando cláusulas</b><small style="display:block;color:var(--mute)">Confidencialidad, responsabilidad, propiedad intelectual, terminación, SLA, datos personales…</small></div></li>
+<li><span class="n">4</span><div><b>Evaluando riesgos y cláusulas faltantes</b><small style="display:block;color:var(--mute)">Riesgo bajo, medio o alto con puntaje de confianza · lista de verificación de cláusulas mínimas</small></div></li>
+<li><span class="n">5</span><div><b>Generando explicaciones y sugerencias</b><small style="display:block;color:var(--mute)">Busca primero en la base de leyes salvadoreñas y en las políticas de la empresa (RAG): si no hay fuente, no sugiere</small></div></li>
 </ol>
 <a class="btn p" href="#informe" style="margin-top:18px">Ver informe preliminar</a>
 </div>
@@ -284,7 +284,7 @@ table{font-size:13px}th,td{padding:8px 4px}
 <!-- 4. INFORME PRELIMINAR -->
 <section class="screen" id="s-informe">
 <div class="head"><div><h1>Informe preliminar</h1><p>Paso 3 de 3 · Contrato de servicios en la nube · Nubetek S.A. de C.V.</p></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill r">1 riesgo alto</span><span class="pill a">1 riesgo medio</span><span class="pill r">1 cláusula faltante</span><span class="pill v">20 sin observaciones</span></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill r">1 riesgo alto</span><span class="pill a">1 riesgo medio</span><span class="pill v">21 riesgo bajo</span><span class="pill r">1 cláusula faltante</span></div></div>
 <div class="legend" style="margin-bottom:12px"><span><i class="dot dr"></i>Riesgo alto</span><span><i class="dot da"></i>Riesgo medio</span><span><i class="dot dv"></i>Riesgo bajo</span><span class="pill b">Pendiente de revisión del abogado</span></div>
 <div class="rep">
 <article class="doc">
@@ -321,15 +321,17 @@ table{font-size:13px}th,td{padding:8px 4px}
 <div class="fc v0"><div class="fch"><span class="pill" style="background:var(--grndot);color:#fff">RIESGO BAJO</span><span class="pill t">Confidencialidad</span><span class="conf">Confianza 95 %</span></div><div class="cbar"><i style="width:95%"></i></div>
 <dl><dt>Cláusula Cuarta</dt><dd>«Las partes se obligan a mantener en reserva la información técnica y comercial…»</dd>
 <dt>Explicación</dt><dd>Protege la información de ambas partes durante el contrato y tres años después. No requiere cambios.</dd></dl>
-<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button></div></div>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
 
-<div class="fc"><div class="fch"><span class="pill b">CUMPLIMIENTO LEGAL</span><span class="conf">Revisión automática</span></div>
+<div class="fc"><div class="fch"><span class="pill b">LISTA DE VERIFICACIÓN</span><span class="conf">Cláusulas mínimas esperadas</span></div>
 <ul class="chk">
-<li class="ok"><i>✓</i><div><b>Código de Comercio</b><small>Objeto, precio, forma de pago y vigencia están definidos.</small></div></li>
-<li class="pa"><i>!</i><div><b>Ley para la Protección de Datos Personales</b><small>Cumple en parte: falta indicar dónde se guardan los datos.</small></div></li>
-<li class="no"><i>✕</i><div><b>Ley de Ciberseguridad y Seguridad de la Información</b><small>No cumple: no hay cláusula de notificación de incidentes.</small></div></li>
-<li class="ok"><i>✓</i><div><b>Ley de Protección al Consumidor</b><small>Garantía, soporte técnico y fechas de entrega del servicio incluidos.</small></div></li>
-</ul></div>
+<li class="ok"><i>✓</i><div><b>Confidencialidad</b><small>Presente · riesgo bajo</small></div></li>
+<li class="pa"><i>!</i><div><b>Limitación de responsabilidad</b><small>Presente · riesgo alto</small></div></li>
+<li class="pa"><i>!</i><div><b>Datos personales y ubicación</b><small>Presente · riesgo medio</small></div></li>
+<li class="ok"><i>✓</i><div><b>Propiedad intelectual · Terminación · SLA</b><small>Presentes · riesgo bajo</small></div></li>
+<li class="no"><i>✕</i><div><b>Notificación de incidentes de seguridad</b><small>Faltante</small></div></li>
+</ul>
+<p style="font-size:13px;color:var(--mute);margin-top:12px">Revisión obligatoria del abogado: toda cláusula de riesgo alto, toda cláusula con confianza menor al 75 % y toda sugerencia que cite una norma legal.</p></div>
 
 <a class="btn p big" href="#revision">Enviar a revisión del abogado</a>
 </div></div>
@@ -369,7 +371,7 @@ table{font-size:13px}th,td{padding:8px 4px}
 <div class="light"><i></i><i class="ona"></i><i></i></div>
 <b style="font-size:18px;color:var(--amb)">Riesgo medio tras correcciones</b>
 <p style="font-size:14px;color:var(--mute);margin-top:6px">Se recomienda firmar solo si el proveedor acepta las 3 modificaciones.</p>
-<div class="counts"><div class="v"><b>2</b>Corregidas</div><div class="b"><b>1</b>Aceptada</div><div class="t"><b>20</b>Sin cambios</div></div>
+<div class="counts"><div class="v"><b>2</b>Corregidas</div><div class="b"><b>1</b>Aceptada</div><div class="t"><b>21</b>Sin cambios</div></div>
 </div>
 <div class="card"><h2>Cláusulas revisadas</h2>
 <div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>Cláusula</th><th>Riesgo IA</th><th>Decisión</th><th>Resultado</th></tr></thead><tbody>
@@ -378,14 +380,8 @@ table{font-size:13px}th,td{padding:8px 4px}
 <tr><td data-l="Cláusula">Nueva · Incidentes</td><td data-l="Riesgo IA"><span class="pill r">Faltante</span></td><td data-l="Decisión"><span class="pill v">Corregida</span></td><td data-l="Resultado">Notificación en 48 horas</td></tr>
 <tr><td data-l="Cláusula">Cuarta · Confidencialidad</td><td data-l="Riesgo IA"><span class="pill v">Bajo</span></td><td data-l="Decisión"><span class="pill t">Sin cambios</span></td><td data-l="Resultado">Se mantiene</td></tr>
 </tbody></table></div>
-<h2 style="margin-top:18px">Recomendaciones</h2>
-<ol class="recs">
-<li>Enviar al proveedor la nueva redacción de la cláusula Sexta (limitación de responsabilidad).</li>
-<li>Exigir por escrito los países donde se alojarán los datos y el cifrado que se usará.</li>
-<li>Agregar la cláusula de notificación de incidentes en un plazo de 48 horas.</li>
-<li>No firmar hasta que el proveedor acepte las 3 modificaciones; volver a revisar la versión que envíe.</li>
-</ol>
 <div class="stamp"><svg><use href="#i-ok"/></svg><div>Revisado y aprobado por: Lic. Ana Lucía Romero, 27 de noviembre de 2026<small style="display:block;font-weight:400;color:var(--mute)">Firma digital verificada · Modelo v2.3 · Base legal al 15/11/2026</small></div></div>
+<p style="font-size:13px;color:var(--mute);margin-top:10px">El informe final solo se puede descargar con la firma digital del abogado. Cada decisión quedó registrada en la bitácora.</p>
 </div></div>
 </section>
 
@@ -397,7 +393,7 @@ table{font-size:13px}th,td{padding:8px 4px}
 
 <!-- PENDIENTES -->
 <section class="screen" id="s-pendientes">
-<div class="head"><div><h1>Revisiones pendientes</h1><p>Informes preliminares que esperan la decisión de un abogado.</p></div></div>
+<div class="head"><div><h1>Revisiones pendientes</h1><p>Informes preliminares que esperan la decisión de un abogado. Ningún informe sale como final sin su aprobación.</p></div></div>
 <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Tipo</th><th>Riesgo</th><th>Acción</th></tr></thead><tbody id="pend"></tbody></table></div></div>
 </section>
 
@@ -427,7 +423,15 @@ table{font-size:13px}th,td{padding:8px 4px}
 <div class="lawrow"><span>Ley de Fomento a Inteligencia Artificial y Tecnologías</span><span class="nw">D.O. 03/03/2025</span></div>
 <div class="lawrow"><span>Ley para la Protección de Datos Personales</span><span class="nw">D.O. 15/11/2024</span></div>
 <div class="lawrow"><span>Ley de Ciberseguridad y Seguridad de la Información</span><span class="nw">D.O. 15/11/2024</span></div>
-<div class="lawrow"><span>Código de Comercio · Ley de Propiedad Intelectual</span><span class="nw">Vigentes</span></div></div>
+<div class="lawrow"><span>Código de Comercio · Ley de Propiedad Intelectual · Ley de Protección al Consumidor</span><span class="nw">Vigentes</span></div></div>
+<div class="card"><h2>Clasificación de riesgo: <span style="color:var(--amb)">Medio</span></h2>
+<p style="font-size:14px;margin-top:8px">Trata datos personales y confidenciales e influye en decisiones económicas, pero <b>nunca decide solo</b>: un abogado valida cada informe (humano en el circuito).</p>
+<h3 style="margin-top:14px">Datos de entrenamiento</h3><ul><li>Contratos modelo públicos y contratos anonimizados con autorización</li><li>Etiquetas elaboradas por abogados</li><li>No usa datos sensibles ni redes sociales</li></ul></div>
+<div class="card"><h2>Sus derechos y ayuda</h2><ul>
+<li>Botón <b>«No estoy de acuerdo»</b> en cada señalamiento: el caso pasa a un abogado del comité.</li>
+<li>Canal para solicitar acceso, rectificación, eliminación u oposición al tratamiento de datos.</li>
+<li>Guía corta y video de inducción para interpretar el semáforo.</li></ul>
+<button class="btn g sm demo" style="margin-top:12px" data-msg="Guía de uso (demo): cómo leer el semáforo y por qué no confiar ciegamente en el verde.">Ver guía de uso</button></div>
 </div>
 </section>
 
@@ -444,6 +448,14 @@ table{font-size:13px}th,td{padding:8px 4px}
 <div class="lawrow"><span>Conservación de contratos originales</span><b>90 días</b></div>
 <div class="lawrow"><span>Umbral de revisión obligatoria</span><b>Confianza &lt; 75 %</b></div>
 <div class="lawrow"><span>Usar contratos para entrenar</span><b>Solo con autorización</b></div></div>
+<div class="card"><h2>Usuarios y permisos</h2>
+<div class="lawrow"><span>María Rivas · Responsable de TI</span><b>Sube contratos</b></div>
+<div class="lawrow"><span>Lic. Ana Lucía Romero · Abogada</span><b>Revisa y aprueba</b></div>
+<div class="lawrow"><span>Roberto Alvarado · Administrador</span><b>Gestiona todo</b></div>
+<button class="btn g sm demo" style="margin-top:10px" data-msg="Demo: aquí se agregarían usuarios y se asignarían roles.">Agregar usuario</button></div>
+<div class="card"><h2>Plantillas y bitácoras</h2>
+<div class="lawrow"><span>Lista de cláusulas mínimas por tipo de contrato</span><b>5 plantillas</b></div>
+<div class="lawrow"><span>Bitácora de auditoría</span><a href="#bitacora">Ver bitácora</a></div></div>
 </div>
 </section>
 
