@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexScan TI – Sistema (prototipo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 42'%3E%3Cpath d='M24 4v32M12 38h24M6 10h36' stroke='%231D4ED8' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M3 24a7 4 0 0 0 14 0M31 24a7 4 0 0 0 14 0' fill='%231D4ED8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8FE;--card:#fff;--ink:#0F172A;--mute:#5B6B85;--line:#E2EAF6;
+--side:#0B2A5B;--side2:#1E3A8A;--p:#1D4ED8;--p2:#1E40AF;--pl:#E0ECFF;
+--red:#C62828;--redbg:#FDECEA;--amb:#8A5A00;--ambdot:#E0A100;--ambbg:#FFF4D6;--grn:#1E6B3E;--grndot:#1E9E57;--grnbg:#E6F4EC;--blu:#2A4A9B;--blubg:#EAF0FC}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,3vw,34px)}h2{font-size:20px}h3{font-size:16px}
+a{color:inherit}
+p{margin:0}
+.proto{background:var(--p);color:#fff;font-size:13px;padding:7px max(16px,2vw);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.proto a.home{color:#fff;font-weight:600}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.steps a{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:rgba(255,255,255,.2);text-decoration:none;font-weight:600;font-size:12px}
+.steps a.on{background:#fff;color:var(--p)}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100% - 40px)}
+.side{background:var(--side);color:#CFE0F7;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;margin:0 6px 18px}
+.brand b{font:700 21px Outfit,sans-serif;letter-spacing:-.02em}
+.brand small{display:block;font-size:11px;color:#A9C6F0;line-height:1.2}
+.nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--side2);color:#fff}
+.nav a.on{background:#fff;color:var(--side)}
+.nav svg{width:18px;height:18px;flex:none}
+.who{margin-top:auto;border-top:1px solid #2A4A8F;padding:14px 8px 0;font-size:13px}
+.who b{color:#fff;display:block}
+.main{display:flex;flex-direction:column;min-height:100%}
+.top{display:flex;align-items:center;gap:12px;padding:14px max(16px,3vw);border-bottom:1px solid var(--line);background:var(--card)}
+.search{flex:1;max-width:420px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--mute);font-size:14px;background:var(--bg)}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.content{padding:24px max(16px,3vw) 32px;flex:1}
+.foot{border-top:1px solid var(--line);background:#FFF8E6;color:#5C4400;font-size:13px;padding:10px max(16px,3vw);display:flex;gap:8px;align-items:flex-start}
+.foot svg{flex:none;width:18px;height:18px;margin-top:1px}
+.screen{display:none}.screen.on{display:block}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{color:var(--mute);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font:600 15px Outfit,sans-serif;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.p{background:var(--p);color:#fff}.btn.p:hover{background:var(--p2)}
+.btn.g{background:#fff;border:1px solid #C9DBF5;color:var(--ink)}.btn.g:hover{background:#F0F6FF}
+.btn.big{font-size:17px;padding:16px 26px;box-shadow:0 8px 20px rgba(37,99,235,.25)}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:13px}
+.btn.danger{background:#fff;border:1px solid #E9B8B4;color:#9B1C1C}
+.r{color:#9B1C1C;background:var(--redbg)}.a{color:var(--amb);background:var(--ambbg)}.v{color:var(--grn);background:var(--grnbg)}.b{color:var(--blu);background:var(--blubg)}.t{color:var(--p2);background:var(--pl)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.dr{background:var(--red)}.da{background:var(--ambdot)}.dv{background:var(--grndot)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{border-top:4px solid var(--p)}
+.kpi b{display:block;font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-top:6px}
+.kpi span{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.nw{white-space:nowrap}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;font:16px Outfit,sans-serif;padding:11px 12px;border:1px solid #CCD9EC;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.field{margin-bottom:16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--p);flex:none}
+/* dashboard */
+.dash{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.upcta{background:var(--side);color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.upcta p{color:#CFE0F7}
+/* upload */
+.up{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.drop{border:2px dashed #A9C4EE;border-radius:14px;background:#F8FBFF;padding:36px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.drop svg{width:56px;height:56px;color:var(--p)}
+.file{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px;background:#fff}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.types label{border:1px solid #CCD9EC;border-radius:8px;padding:10px 12px;font-weight:500;cursor:pointer;margin:0;display:flex;gap:8px;align-items:center}
+.types label:has(input:checked){border:2px solid var(--p);background:var(--pl)}
+.types input{accent-color:var(--p)}
+/* processing */
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--p);width:0;border-radius:6px}
+.screen.on .bar i{animation:fill 4s ease-out forwards}
+@keyframes fill{to{width:100%}}
+.plist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.plist li{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;opacity:.35}
+.screen.on .plist li{animation:lit .3s forwards}
+.screen.on .plist li:nth-child(2){animation-delay:1s}.screen.on .plist li:nth-child(3){animation-delay:2s}.screen.on .plist li:nth-child(4){animation-delay:3s}
+@keyframes lit{to{opacity:1}}
+.plist .n{width:28px;height:28px;border-radius:50%;background:var(--pl);color:var(--p);display:grid;place-items:center;font-weight:700;flex:none}
+.mask{display:grid;gap:12px}
+.mask code{display:block;font:15px/1.5 ui-monospace,Consolas,monospace;padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.mask .arrow{text-align:center;color:var(--p);font-weight:700}
+.tag{background:var(--pl);color:var(--p2);padding:1px 6px;border-radius:4px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.screen.on .bar i{animation:none;width:100%}.screen.on .plist li{animation:none;opacity:1}}
+/* report */
+.rep{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;font:15px/1.7 Georgia,"Times New Roman",serif;position:sticky;top:12px}
+.doc h3{font-family:Georgia,serif;text-align:center;letter-spacing:0;margin-bottom:4px}
+.doc .sub{text-align:center;color:var(--mute);font:13px Outfit,sans-serif;margin-bottom:16px}
+.doc p{margin:0 0 12px}
+.cl{padding:2px 4px;border-radius:4px;border-left:4px solid}
+.cl.hr{background:var(--redbg);border-color:var(--red)}.cl.ha{background:var(--ambbg);border-color:var(--ambdot)}.cl.hv{background:var(--grnbg);border-color:var(--grndot)}
+.miss{border:2px dashed var(--red);border-radius:6px;padding:6px 10px;color:#9B1C1C;font:600 13px Outfit,sans-serif}
+.cards{display:grid;gap:12px}
+.fc{background:#fff;border:1px solid var(--line);border-top:5px solid;border-radius:14px;padding:16px}
+.fc.r0{border-top-color:var(--red)}.fc.a0{border-top-color:var(--ambdot)}.fc.v0{border-top-color:var(--grndot)}.fc.m0{border:2px dashed var(--red)}
+.fch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.conf{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap}
+.cbar{height:6px;background:var(--line);border-radius:3px;margin:2px 0 10px}.cbar i{display:block;height:100%;border-radius:3px;background:var(--p)}
+.fc dl{margin:0;display:grid;gap:8px;font-size:14px}
+.fc dt{font-weight:700;font-size:13px;color:var(--mute)}
+.fc dd{margin:0}
+.sug{background:var(--pl);border-radius:8px;padding:8px 10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.acts .btn{min-height:36px;padding:6px 11px;font-size:13px}
+.acts .btn:last-child{margin-left:auto}
+.status{font-size:13px;font-weight:600;margin-top:8px;color:var(--p)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+/* review */
+.rv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.ritem{border-bottom:1px solid var(--line);padding:16px 0}.ritem:first-child{padding-top:0}.ritem:last-child{border:0;padding-bottom:0}
+.src{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;margin-top:8px;font-size:14px}
+.src svg{width:20px;height:20px;flex:none;margin-top:1px}
+.src.ai{background:var(--blubg)}.src.ai svg{color:var(--blu)}
+.src.lw{background:var(--grnbg);border:1px solid #9FD0B2}.src.lw svg{color:var(--grn)}
+.src small{display:block;font-weight:700;font-size:12px;color:var(--mute)}
+.src s{color:var(--mute)}
+.sign{border:1px dashed #A9C4EE;border-radius:8px;height:70px;display:grid;place-items:center;font:italic 26px Georgia,serif;color:var(--side);margin:8px 0 14px;background:#F8FBFF}
+/* final */
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+.light{background:#111A30;border-radius:18px;padding:16px;display:grid;gap:12px;justify-items:center;width:110px;margin:6px auto 12px}
+.light i{width:56px;height:56px;border-radius:50%;background:#334058}
+.light i.ona{background:#FFBF1F;box-shadow:0 0 18px #FFBF1F}
+.stamp{border:2px solid var(--grndot);border-radius:10px;padding:12px 14px;color:var(--grn);font-weight:700;display:flex;gap:10px;align-items:center;margin-top:14px}
+.stamp svg{width:28px;height:28px;flex:none}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-top:8px}
+.counts div{border-radius:8px;padding:8px 4px;font-size:12px;font-weight:600}
+.counts b{display:block;font-size:22px}
+/* ficha */
+.fi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fi ul{margin:8px 0 0;padding-left:20px}.fi li{margin-bottom:4px}
+.big{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--p)}
+.lawrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.lawrow:last-child{border:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--side);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100% - 32px);z-index:9}
+@media(max-width:1100px){.rep,.rv,.fin{grid-template-columns:minmax(0,1fr)}.doc{position:static}}
+@media(max-width:860px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{padding:12px 16px;gap:8px}
+.brand{margin:0}
+.nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+.nav a{white-space:nowrap;padding:8px 10px;font-size:14px}
+.who{display:none}
+.dash,.up,.proc,.fi{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.grid3{grid-template-columns:minmax(0,1fr)}.kpi b{font-size:32px}
+.top .search{display:none}
+table{font-size:13px}th,td{padding:8px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);text-align:left}
+.doc{padding:18px}
+.steps{margin-left:0}
+}
+.chk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.chk li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4}
+.chk li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#fff;margin-top:1px}
+.chk .ok i{background:var(--grndot)}.chk .pa i{background:var(--ambdot);color:var(--ink)}.chk .no i{background:var(--red)}
+.chk small{display:block;color:var(--mute);font-size:12.5px}
+.recs{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.45}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="#B07D00" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="#B07D00" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="13" r="1.5" fill="currentColor"/><circle cx="15" cy="13" r="1.5" fill="currentColor"/><path d="M12 3v4M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7 12 3.5 3.5L17 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="11" width="8" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="8" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="i-rev" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="proto"><a class="home" href="index.html">← Inicio</a><b>Prototipo visual NO FUNCIONAL</b><span>Datos ficticios · Solo demostrativo</span>
+<nav class="steps" aria-label="Pantallas del flujo" id="steps"></nav></div>
+
+
+<div class="app" id="app">
+<aside class="side">
+<a class="brand" href="index.html"><svg width="38" height="38" style="color:#fff"><use href="#logo"/></svg><div><b>LexScan TI</b><small>Contratos informáticos</small></div></a>
+<nav class="nav" id="nav">
+<a href="#panel" data-k="panel"><svg><use href="#i-panel"/></svg>Panel</a>
+<a href="#subir" data-k="subir procesando"><svg><use href="#i-up"/></svg>Subir contrato</a>
+<a href="#contratos" data-k="contratos final"><svg><use href="#i-doc"/></svg>Mis contratos</a>
+<a href="#pendientes" data-k="pendientes informe revision"><svg><use href="#i-rev"/></svg>Revisiones pendientes</a>
+<a href="#bitacora" data-k="bitacora"><svg><use href="#i-log"/></svg>Bitácora</a>
+<a href="#ficha" data-k="ficha"><svg><use href="#i-info"/></svg>Ficha del sistema</a>
+<a href="#config" data-k="config"><svg><use href="#i-cog"/></svg>Configuración</a>
+</nav>
+<div class="who"><b id="whoName">María Rivas</b><span id="whoRole">Responsable de TI · Empresa Demo S.A. de C.V.</span></div>
+</aside>
+<div class="main">
+<header class="top"><div class="search">Buscar contrato, proveedor o cláusula…</div><span class="pill t" style="margin-left:auto">Modelo v2.3 · Base legal al 15/11/2026</span></header>
+<div class="content">
+
+<!-- 1. PANEL -->
+<section class="screen" id="s-panel">
+<div class="head"><div><h1>Buenos días, María</h1><p>Hay 4 contratos esperando la revisión de un abogado.</p></div>
+<a class="btn p big" href="#subir"><svg width="20" height="20"><use href="#i-up"/></svg>Subir contrato</a></div>
+<div class="grid3">
+<div class="card kpi" style="border-top-color:var(--ambdot)"><span class="pill a">Pendientes de revisión</span><b>4</b><span>2 vencen esta semana</span></div>
+<div class="card kpi" style="border-top-color:var(--grndot)"><span class="pill v">Aprobados</span><b>18</b><span>En los últimos 30 días</span></div>
+<div class="card kpi" style="border-top-color:var(--red)"><span class="pill r">En riesgo alto</span><b>3</b><span>Requieren atención del abogado</span></div>
+</div>
+<div class="dash">
+<div class="card"><div class="head" style="margin-bottom:8px"><h2>Contratos recientes</h2><a href="#contratos" style="font-size:14px;color:var(--p);font-weight:600">Ver todos</a></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Tipo</th><th>Riesgo</th><th>Estado</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+<div class="upcta"><div><h2>¿Un contrato nuevo de tecnología?</h2><p style="margin-top:8px">Súbalo en PDF o Word. En unos minutos tendrá el informe preliminar con el semáforo de riesgos, listo para su abogado.</p></div>
+<a class="btn" href="#subir" style="background:#fff;color:var(--side)">Subir contrato</a>
+<p style="font-size:13px">Tiempo promedio de análisis: 3 min 40 s</p></div>
+</div>
+</section>
+
+<!-- 2. SUBIR -->
+<section class="screen" id="s-subir">
+<div class="head"><div><h1>Subir contrato</h1><p>Paso 1 de 3 · Cargue el documento y elija el tipo de contrato.</p></div></div>
+<div class="up">
+<div class="card">
+<div class="drop"><svg><use href="#i-up"/></svg><h3>Arrastre aquí su contrato</h3><p style="color:var(--mute);font-size:14px">PDF o Word (.docx), hasta 20 MB. Los documentos escaneados se leen con OCR.</p><span class="btn g sm">Seleccionar archivo</span></div>
+<div class="file"><svg width="34" height="34" style="color:var(--red)"><use href="#i-doc"/></svg><div style="flex:1"><b>Contrato_Nube_Nubetek_2026.pdf</b><small style="display:block;color:var(--mute)">2,4 MB · 14 páginas · listo</small></div><svg width="22" height="22" style="color:var(--grndot)"><use href="#i-ok"/></svg></div>
+</div>
+<div class="card">
+<div class="field"><label>Tipo de contrato</label><div class="types">
+<label><input type="radio" name="tipo">Licencia de software</label>
+<label><input type="radio" name="tipo" checked>Servicios en la nube</label>
+<label><input type="radio" name="tipo">Desarrollo a la medida</label>
+<label><input type="radio" name="tipo">SLA</label>
+<label><input type="radio" name="tipo">NDA</label></div></div>
+<div class="field"><label for="prov">Proveedor (opcional)</label><input id="prov" type="text" value="Nubetek S.A. de C.V."></div>
+<div class="field" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px">
+<label class="check"><input type="checkbox" checked><span>He leído el <u>aviso de privacidad</u> y autorizo el tratamiento del documento. Los datos personales se enmascaran antes del análisis y el contrato original se elimina 90 días después de cerrada la revisión.</span></label>
+<label class="check" style="margin-top:10px"><input type="checkbox"><span>Permitir que este contrato, ya anonimizado, se use para mejorar el modelo (opcional).</span></label></div>
+<a class="btn p" href="#procesando" style="width:100%">Analizar</a>
+</div></div>
+</section>
+
+<!-- 3. PROCESANDO -->
+<section class="screen" id="s-procesando">
+<div class="head"><div><h1>Analizando contrato</h1><p>Paso 2 de 3 · Contrato_Nube_Nubetek_2026.pdf</p></div></div>
+<div class="proc">
+<div class="card"><h2>Progreso del análisis</h2>
+<div class="bar"><i></i></div><p style="font-size:13px;color:var(--mute)">Tiempo estimado: menos de 4 minutos</p>
+<ol class="plist">
+<li><span class="n">1</span><div><b>Extrayendo texto</b><small style="display:block;color:var(--mute)">14 páginas · 23 cláusulas detectadas</small></div></li>
+<li><span class="n">2</span><div><b>Enmascarando datos personales</b><small style="display:block;color:var(--mute)">7 datos ocultados: nombres, DUI, NIT, cuenta bancaria</small></div></li>
+<li><span class="n">3</span><div><b>Clasificando cláusulas</b><small style="display:block;color:var(--mute)">Responsabilidad, datos, propiedad intelectual, SLA…</small></div></li>
+<li><span class="n">4</span><div><b>Evaluando riesgos</b><small style="display:block;color:var(--mute)">Comparando con lista de cláusulas mínimas y base legal</small></div></li>
+</ol>
+<a class="btn p" href="#informe" style="margin-top:18px">Ver informe preliminar</a>
+</div>
+<div class="card mask"><h2>Así protegemos los datos personales</h2>
+<p style="color:var(--mute)">La IA nunca ve quién firma. Antes de analizar, cada dato personal se reemplaza por una etiqueta.</p>
+<div><small style="font-weight:700;color:var(--mute)">Texto original</small><code>Comparece Juan Pérez, DUI 01234567-8, en representación de Nubetek S.A. de C.V.</code></div>
+<div class="arrow">↓ enmascaramiento automático ↓</div>
+<div><small style="font-weight:700;color:var(--mute)">Texto que analiza la IA</small><code>Comparece <span class="tag">[REPRESENTANTE_1]</span>, <span class="tag">[DUI_1]</span>, en representación de <span class="tag">[PROVEEDOR]</span></code></div>
+<p style="font-size:13px;color:var(--mute)">Conforme a la Ley para la Protección de Datos Personales y al Art. 22 de la Ley de Fomento a Inteligencia Artificial y Tecnologías.</p>
+</div></div>
+</section>
+
+<!-- 4. INFORME PRELIMINAR -->
+<section class="screen" id="s-informe">
+<div class="head"><div><h1>Informe preliminar</h1><p>Paso 3 de 3 · Contrato de servicios en la nube · Nubetek S.A. de C.V.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill r">1 riesgo alto</span><span class="pill a">1 riesgo medio</span><span class="pill r">1 cláusula faltante</span><span class="pill v">20 sin observaciones</span></div></div>
+<div class="legend" style="margin-bottom:12px"><span><i class="dot dr"></i>Riesgo alto</span><span><i class="dot da"></i>Riesgo medio</span><span><i class="dot dv"></i>Riesgo bajo</span><span class="pill b">Pendiente de revisión del abogado</span></div>
+<div class="rep">
+<article class="doc">
+<h3>CONTRATO DE SERVICIOS DE SOFTWARE EN LA NUBE</h3><div class="sub">Texto enmascarado · página 3 de 14</div>
+<p><b>CUARTA. Confidencialidad.</b> <span class="cl hv">Las partes se obligan a mantener en reserva la información técnica y comercial que reciban, durante la vigencia del contrato y tres años después de su terminación.</span></p>
+<p><b>QUINTA. Vigencia.</b> El presente contrato tendrá una duración de doce meses contados a partir de la fecha de firma por <span class="tag">[REPRESENTANTE_1]</span>.</p>
+<p><b>SEXTA. Responsabilidad.</b> <span class="cl hr">El PROVEEDOR no será responsable por ningún daño directo o indirecto derivado del uso del software, cualquiera que sea su causa.</span></p>
+<p><b>SÉPTIMA. Alojamiento de datos.</b> <span class="cl ha">Los datos del CLIENTE podrán almacenarse en cualquier centro de datos del PROVEEDOR.</span></p>
+<p><b>OCTAVA. Pago.</b> El CLIENTE pagará mensualmente la cantidad pactada en el Anexo A a la cuenta <span class="tag">[CUENTA_1]</span>.</p>
+<div class="miss">⚠ Falta: cláusula de notificación de incidentes de seguridad</div>
+</article>
+<div class="cards">
+<div class="fc r0"><div class="fch"><span class="pill" style="background:var(--red);color:#fff">RIESGO ALTO</span><span class="pill t">Limitación de responsabilidad</span><span class="conf">Confianza 92 %</span></div><div class="cbar"><i style="width:92%"></i></div>
+<dl><dt>Cláusula Sexta</dt><dd>«El PROVEEDOR no será responsable por ningún daño directo o indirecto…»</dd>
+<dt>Explicación</dt><dd>Exime al proveedor de toda responsabilidad, incluso por fallas graves, negligencia o fugas de datos. La empresa quedaría sin forma de reclamar.</dd>
+<dt>Referencia</dt><dd>Código de Comercio (obligaciones mercantiles); Ley de Protección al Consumidor</dd>
+<dt>Redacción sugerida</dt><dd class="sug">«La responsabilidad del PROVEEDOR se limitará al monto pagado por el CLIENTE en los doce meses anteriores al hecho. Esta limitación no aplicará en casos de dolo, negligencia grave o fuga de datos.»</dd></dl>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
+
+<div class="fc a0"><div class="fch"><span class="pill" style="background:var(--ambdot);color:var(--ink)">RIESGO MEDIO</span><span class="pill t">Datos personales y ubicación</span><span class="conf">Confianza 81 %</span></div><div class="cbar"><i style="width:81%"></i></div>
+<dl><dt>Cláusula Séptima</dt><dd>«Los datos del CLIENTE podrán almacenarse en cualquier centro de datos del PROVEEDOR.»</dd>
+<dt>Explicación</dt><dd>No dice en qué países se guardan los datos ni con qué medidas. Transferir datos personales fuera de El Salvador exige garantías.</dd>
+<dt>Referencia</dt><dd>Ley para la Protección de Datos Personales</dd>
+<dt>Redacción sugerida</dt><dd class="sug">«Los datos se almacenarán únicamente en países autorizados por el CLIENTE, con cifrado en reposo y en tránsito, y con aviso previo de 30 días ante cualquier cambio de ubicación.»</dd></dl>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
+
+<div class="fc m0"><div class="fch"><span class="pill r">CLÁUSULA FALTANTE</span><span class="pill t">Seguridad de la información</span><span class="conf">Lista de verificación</span></div>
+<dl><dt>Alerta</dt><dd><b>El contrato no regula la notificación de incidentes de seguridad.</b></dd>
+<dt>Explicación</dt><dd>Si el proveedor sufre un ataque, no está obligado a avisarle ni en qué plazo.</dd>
+<dt>Referencia</dt><dd>Ley de Ciberseguridad y Seguridad de la Información</dd>
+<dt>Redacción sugerida</dt><dd class="sug">«El PROVEEDOR notificará al CLIENTE cualquier incidente de seguridad que afecte sus datos en un plazo máximo de 72 horas desde su detección.»</dd></dl>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
+
+<div class="fc v0"><div class="fch"><span class="pill" style="background:var(--grndot);color:#fff">RIESGO BAJO</span><span class="pill t">Confidencialidad</span><span class="conf">Confianza 95 %</span></div><div class="cbar"><i style="width:95%"></i></div>
+<dl><dt>Cláusula Cuarta</dt><dd>«Las partes se obligan a mantener en reserva la información técnica y comercial…»</dd>
+<dt>Explicación</dt><dd>Protege la información de ambas partes durante el contrato y tres años después. No requiere cambios.</dd></dl>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button></div></div>
+
+<div class="fc"><div class="fch"><span class="pill b">CUMPLIMIENTO LEGAL</span><span class="conf">Revisión automática</span></div>
+<ul class="chk">
+<li class="ok"><i>✓</i><div><b>Código de Comercio</b><small>Objeto, precio, forma de pago y vigencia están definidos.</small></div></li>
+<li class="pa"><i>!</i><div><b>Ley para la Protección de Datos Personales</b><small>Cumple en parte: falta indicar dónde se guardan los datos.</small></div></li>
+<li class="no"><i>✕</i><div><b>Ley de Ciberseguridad y Seguridad de la Información</b><small>No cumple: no hay cláusula de notificación de incidentes.</small></div></li>
+<li class="ok"><i>✓</i><div><b>Ley de Protección al Consumidor</b><small>Garantía, soporte técnico y fechas de entrega del servicio incluidos.</small></div></li>
+</ul></div>
+
+<a class="btn p big" href="#revision">Enviar a revisión del abogado</a>
+</div></div>
+</section>
+
+<!-- 5. REVISIÓN -->
+<section class="screen" id="s-revision">
+<div class="head"><div><h1>Revisión del abogado</h1><p>Lic. Ana Lucía Romero · Abogada revisora · Nubetek S.A. de C.V.</p></div>
+<div class="legend"><span class="pill b"><svg width="16" height="16"><use href="#i-ai"/></svg>Generado por IA</span><span class="pill v"><svg width="16" height="16"><use href="#i-pen"/></svg>Corregido por el abogado</span></div></div>
+<div class="rv">
+<div class="card">
+<div class="ritem"><div class="fch"><i class="dot dr"></i><b>Sexta · Limitación de responsabilidad</b><span class="conf pill v">Corregida</span></div>
+<div class="src ai"><svg><use href="#i-ai"/></svg><div><small>Sugerencia de la IA</small><s>Limitar la responsabilidad al monto pagado en 12 meses y excluir el dolo, la negligencia grave y las fugas de datos.</s></div></div>
+<div class="src lw"><svg><use href="#i-pen"/></svg><div><small>Versión del abogado</small>«La responsabilidad del PROVEEDOR se limitará al monto pagado en los doce meses anteriores. No aplicará en casos de dolo, negligencia grave, <b>incumplimiento de confidencialidad</b> o fuga de datos.»</div></div></div>
+<div class="ritem"><div class="fch"><i class="dot da"></i><b>Séptima · Datos personales y ubicación</b><span class="conf pill b">Aceptada</span></div>
+<div class="src ai"><svg><use href="#i-ai"/></svg><div><small>Sugerencia de la IA</small>Indicar países permitidos, cifrado y aviso previo de 30 días ante cambios de ubicación.</div></div></div>
+<div class="ritem"><div class="fch"><i class="dot" style="border:2px solid var(--red)"></i><b>Nueva · Notificación de incidentes</b><span class="conf pill v">Corregida</span></div>
+<div class="src ai"><svg><use href="#i-ai"/></svg><div><small>Sugerencia de la IA</small><s>Plazo máximo de 72 horas para notificar incidentes.</s></div></div>
+<div class="src lw"><svg><use href="#i-pen"/></svg><div><small>Versión del abogado</small>Plazo de <b>48 horas</b>, con informe de causa y medidas tomadas dentro de los 10 días siguientes.</div></div></div>
+</div>
+<div class="card">
+<h2>Justificación y firma</h2>
+<div class="field" style="margin-top:14px"><label for="just">Justificación de los cambios</label><textarea id="just">Se amplían las exclusiones de la limitación de responsabilidad para incluir la confidencialidad. Se reduce el plazo de notificación a 48 horas por política interna de la empresa.</textarea></div>
+<label>Firma digital</label><div class="sign">A. L. Romero</div>
+<label class="check" style="margin-bottom:14px"><input type="checkbox" checked><span>Revisé personalmente todas las cláusulas de riesgo alto y asumo la decisión final sobre este informe.</span></label>
+<a class="btn p" href="#final" style="width:100%"><svg width="20" height="20"><use href="#i-ok"/></svg>Aprobar informe</a>
+<p style="font-size:13px;color:var(--mute);margin-top:10px">La aprobación queda registrada en la bitácora con fecha, usuario y versión del modelo.</p>
+</div></div>
+</section>
+
+<!-- 6. FINAL -->
+<section class="screen" id="s-final">
+<div class="head"><div><h1>Informe final aprobado</h1><p>Contrato de servicios en la nube · Nubetek S.A. de C.V. · Ref. LX-2026-0147</p></div>
+<button class="btn p demo" data-msg="Descarga simulada: en el sistema real se generaría el PDF firmado.">Descargar PDF</button></div>
+<div class="fin">
+<div class="card" style="text-align:center"><h2>Semáforo general</h2>
+<div class="light"><i></i><i class="ona"></i><i></i></div>
+<b style="font-size:18px;color:var(--amb)">Riesgo medio tras correcciones</b>
+<p style="font-size:14px;color:var(--mute);margin-top:6px">Se recomienda firmar solo si el proveedor acepta las 3 modificaciones.</p>
+<div class="counts"><div class="v"><b>2</b>Corregidas</div><div class="b"><b>1</b>Aceptada</div><div class="t"><b>20</b>Sin cambios</div></div>
+</div>
+<div class="card"><h2>Cláusulas revisadas</h2>
+<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>Cláusula</th><th>Riesgo IA</th><th>Decisión</th><th>Resultado</th></tr></thead><tbody>
+<tr><td data-l="Cláusula">Sexta · Responsabilidad</td><td data-l="Riesgo IA"><span class="pill r">Alto</span></td><td data-l="Decisión"><span class="pill v">Corregida</span></td><td data-l="Resultado">Límite de 12 meses; excluye dolo, negligencia, confidencialidad y fugas</td></tr>
+<tr><td data-l="Cláusula">Séptima · Datos</td><td data-l="Riesgo IA"><span class="pill a">Medio</span></td><td data-l="Decisión"><span class="pill b">Aceptada</span></td><td data-l="Resultado">Países autorizados, cifrado y aviso de 30 días</td></tr>
+<tr><td data-l="Cláusula">Nueva · Incidentes</td><td data-l="Riesgo IA"><span class="pill r">Faltante</span></td><td data-l="Decisión"><span class="pill v">Corregida</span></td><td data-l="Resultado">Notificación en 48 horas</td></tr>
+<tr><td data-l="Cláusula">Cuarta · Confidencialidad</td><td data-l="Riesgo IA"><span class="pill v">Bajo</span></td><td data-l="Decisión"><span class="pill t">Sin cambios</span></td><td data-l="Resultado">Se mantiene</td></tr>
+</tbody></table></div>
+<h2 style="margin-top:18px">Recomendaciones</h2>
+<ol class="recs">
+<li>Enviar al proveedor la nueva redacción de la cláusula Sexta (limitación de responsabilidad).</li>
+<li>Exigir por escrito los países donde se alojarán los datos y el cifrado que se usará.</li>
+<li>Agregar la cláusula de notificación de incidentes en un plazo de 48 horas.</li>
+<li>No firmar hasta que el proveedor acepte las 3 modificaciones; volver a revisar la versión que envíe.</li>
+</ol>
+<div class="stamp"><svg><use href="#i-ok"/></svg><div>Revisado y aprobado por: Lic. Ana Lucía Romero, 27 de noviembre de 2026<small style="display:block;font-weight:400;color:var(--mute)">Firma digital verificada · Modelo v2.3 · Base legal al 15/11/2026</small></div></div>
+</div></div>
+</section>
+
+<!-- MIS CONTRATOS -->
+<section class="screen" id="s-contratos">
+<div class="head"><div><h1>Mis contratos</h1><p>23 contratos analizados en 2026.</p></div><a class="btn p" href="#subir">Subir contrato</a></div>
+<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Tipo</th><th>Riesgo</th><th>Estado</th></tr></thead><tbody id="all"></tbody></table></div></div>
+</section>
+
+<!-- PENDIENTES -->
+<section class="screen" id="s-pendientes">
+<div class="head"><div><h1>Revisiones pendientes</h1><p>Informes preliminares que esperan la decisión de un abogado.</p></div></div>
+<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Tipo</th><th>Riesgo</th><th>Acción</th></tr></thead><tbody id="pend"></tbody></table></div></div>
+</section>
+
+<!-- 7. BITÁCORA -->
+<section class="screen" id="s-bitacora">
+<div class="head"><div><h1>Bitácora y auditoría</h1><p>Vista de administrador · Registro inalterable de cada análisis y decisión.</p></div>
+<button class="btn danger demo" data-msg="Formulario de incidente (demo): se registraría, se clasificaría como leve, grave o crítico y se notificaría al comité.">Reportar error / incidente</button></div>
+<div class="grid3" style="margin-bottom:16px">
+<div class="card kpi"><span>Coincidencia IA – abogado (noviembre)</span><b>87 %</b></div>
+<div class="card kpi"><span>Impugnaciones «No estoy de acuerdo»</span><b>5</b></div>
+<div class="card kpi" style="border-top-color:var(--grndot)"><span>Incidentes abiertos</span><b>0</b></div></div>
+<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Usuario</th><th>Contrato</th><th>Modelo</th><th>Decisión de la IA</th><th>Decisión del abogado</th><th>Justificación</th></tr></thead><tbody id="log"></tbody></table></div></div>
+</section>
+
+<!-- 8. FICHA -->
+<section class="screen" id="s-ficha">
+<div class="head"><div><h1>Ficha del sistema</h1><p>Transparencia conforme al Art. 18 de la Ley de Fomento a Inteligencia Artificial y Tecnologías.</p></div><span class="pill v">Inscrito ante la ANIA · N.º RN-IA-2026-0388</span></div>
+<div class="fi">
+<div class="card"><h2>Qué hace</h2><p style="margin-top:8px">Lee contratos de tecnología, separa sus cláusulas, las clasifica, asigna un nivel de riesgo y sugiere redacciones citando la ley o la política interna usada. <b>No firma, no negocia y no emite opiniones jurídicas vinculantes.</b></p>
+<h3 style="margin-top:16px">Tipos de contrato admitidos</h3><ul><li>Licencia de software</li><li>Servicios en la nube</li><li>Desarrollo a la medida</li><li>Acuerdos de nivel de servicio (SLA)</li><li>Acuerdos de confidencialidad (NDA)</li></ul></div>
+<div class="card"><h2>Tasa de acierto medida</h2><div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:12px">
+<div><div class="big">91 %</div><small style="color:var(--mute)">Clasificación de cláusulas</small></div>
+<div><div class="big">86 %</div><small style="color:var(--mute)">Nivel de riesgo</small></div></div>
+<p style="font-size:14px;color:var(--mute);margin-top:12px">Medido sobre 1 200 cláusulas etiquetadas por abogados (prueba de octubre de 2026). Entrenado con contratos modelo públicos y contratos anonimizados con autorización.</p></div>
+<div class="card"><h2>Limitaciones conocidas</h2><ul><li>No revisa contratos fuera del área de TI (laborales, arrendamientos, etc.).</li><li>Puede fallar con documentos escaneados de mala calidad.</li><li>Puede marcar como riesgosas cláusulas estándar (falsos positivos).</li><li>La base legal está actualizada solo a la fecha indicada.</li><li>Un semáforo verde no garantiza que el contrato sea seguro.</li></ul></div>
+<div class="card"><h2>Base legal consultada</h2><p style="font-size:14px;color:var(--mute);margin:4px 0 8px">Última actualización: 15 de noviembre de 2026</p>
+<div class="lawrow"><span>Ley de Fomento a Inteligencia Artificial y Tecnologías</span><span class="nw">D.O. 03/03/2025</span></div>
+<div class="lawrow"><span>Ley para la Protección de Datos Personales</span><span class="nw">D.O. 15/11/2024</span></div>
+<div class="lawrow"><span>Ley de Ciberseguridad y Seguridad de la Información</span><span class="nw">D.O. 15/11/2024</span></div>
+<div class="lawrow"><span>Código de Comercio · Ley de Propiedad Intelectual</span><span class="nw">Vigentes</span></div></div>
+</div>
+</section>
+
+<!-- CONFIGURACIÓN -->
+<section class="screen" id="s-config">
+<div class="head"><div><h1>Configuración</h1><p>Opciones de la empresa usuaria (solo administrador).</p></div></div>
+<div class="fi">
+<div class="card"><h2>Políticas internas</h2><p style="font-size:14px;color:var(--mute);margin:4px 0 12px">La IA las usa como referencia al evaluar cláusulas.</p>
+<label class="check"><input type="checkbox" checked>No aceptamos renovación automática</label>
+<label class="check" style="margin-top:8px"><input type="checkbox" checked>Datos alojados solo en países autorizados</label>
+<label class="check" style="margin-top:8px"><input type="checkbox" checked>El código desarrollado a la medida es propiedad del cliente</label></div>
+<div class="card"><h2>Seguridad y datos</h2>
+<div class="lawrow"><span>Doble factor obligatorio</span><b>Activado</b></div>
+<div class="lawrow"><span>Conservación de contratos originales</span><b>90 días</b></div>
+<div class="lawrow"><span>Umbral de revisión obligatoria</span><b>Confianza &lt; 75 %</b></div>
+<div class="lawrow"><span>Usar contratos para entrenar</span><b>Solo con autorización</b></div></div>
+</div>
+</section>
+
+</div>
+<footer class="foot"><svg><use href="#i-warn"/></svg><span>Este análisis fue generado por un sistema de inteligencia artificial. Es una herramienta de apoyo y no sustituye la asesoría de un abogado.</span></footer>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const C=[
+["Nubetek S.A. de C.V. – Servicios en la nube","Servicios en la nube","r","Pendiente","informe"],
+["CodeSur – App de ventas","Desarrollo a la medida","a","Pendiente","informe"],
+["RedPlus – Soporte técnico 24/7","SLA","r","Pendiente","informe"],
+["Softcentro – Licencias de ofimática","Licencia de software","v","Aprobado","final"],
+["Consultores TIC – Confidencialidad","NDA","v","Aprobado","final"],
+["DataVault – Respaldo en la nube","Servicios en la nube","a","Pendiente","informe"]];
+const L={r:["dr","Alto"],a:["da","Medio"],v:["dv","Bajo"]};
+const row=(c,act)=>`<tr><td data-l="Contrato"><a href="#${c[4]}" style="font-weight:600;text-decoration:none">${c[0]}</a></td><td data-l="Tipo">${c[1]}</td><td data-l="Riesgo"><span class="nw" style="display:inline-flex;gap:6px;align-items:center"><i class="dot ${L[c[2]][0]}"></i>${L[c[2]][1]}</span></td><td data-l="${act?'Acción':'Estado'}">${act?`<a class="btn g sm" href="#informe">Revisar</a>`:`<span class="pill ${c[3]=='Aprobado'?'v':'a'}">${c[3]}</span>`}</td></tr>`;
+document.getElementById('recent').innerHTML=C.slice(0,5).map(c=>row(c)).join('');
+document.getElementById('all').innerHTML=C.map(c=>row(c)).join('');
+document.getElementById('pend').innerHTML=C.filter(c=>c[3]=='Pendiente').map(c=>row(c,1)).join('');
+const H=["Fecha","Usuario","Contrato","Modelo","Decisión de la IA","Decisión del abogado","Justificación"];
+const G=[
+["27/11/2026 10:42","A. L. Romero","Nubetek – Nube","v2.3","Riesgo alto · Responsabilidad (92 %)","Corregida","Amplía exclusiones a confidencialidad"],
+["27/11/2026 10:39","A. L. Romero","Nubetek – Nube","v2.3","Riesgo medio · Datos (81 %)","Aceptada","Coincide con política interna"],
+["27/11/2026 10:37","A. L. Romero","Nubetek – Nube","v2.3","Falta notificación de incidentes","Corregida","Plazo interno de 48 h"],
+["26/11/2026 16:05","J. Hernández","CodeSur – Desarrollo","v2.3","Riesgo medio · Propiedad intelectual (68 %)","Impugnada","Confianza baja; enviada al comité"],
+["25/11/2026 09:12","J. Hernández","Softcentro – Licencia","v2.2","Riesgo bajo · Renovación (90 %)","Descartada","Renovación manual, sin riesgo"],
+["24/11/2026 14:30","R. Alvarado","—","v2.2 → v2.3","Actualización del modelo","Aprobada por comité","Acta del comité N.º 11"]];
+const cls=v=>v=='Impugnada'?'a':v=='Descartada'?'r':v=='Corregida'?'v':'b';
+document.getElementById('log').innerHTML=G.map(g=>`<tr>${g.map((v,i)=>`<td data-l="${H[i]}"${i==0?' class="nw"':''}>${i==5?`<span class="pill ${cls(v)}">${v}</span>`:v}</td>`).join('')}</tr>`).join('');
+const flow=["panel","subir","procesando","informe","revision","final","bitacora","ficha"];
+const names=["Panel","Subir contrato","Procesando","Informe preliminar","Revisión del abogado","Informe final","Bitácora","Ficha del sistema"];
+const users={revision:["Lic. Ana Lucía Romero","Abogada revisora"],bitacora:["Roberto Alvarado","Administrador del sistema"],config:["Roberto Alvarado","Administrador del sistema"]};
+const steps=document.getElementById('steps');
+steps.innerHTML=flow.map((f,i)=>`<a href="#${f}" title="${names[i]}">${i+1}</a>`).join('');
+const valid=[...flow,"contratos","pendientes","config"];
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,3200)};
+const go=()=>{
+let h=location.hash.slice(1);if(!valid.includes(h))h="panel";
+document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id=="s-"+h));
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k.split(' ').includes(h)));
+steps.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',flow[i]==h));
+const u=users[h]||["María Rivas","Responsable de TI · Empresa Demo S.A. de C.V."];
+document.getElementById('whoName').textContent=u[0];document.getElementById('whoRole').textContent=u[1];
+document.title=(names[flow.indexOf(h)]||h.charAt(0).toUpperCase()+h.slice(1))+" · LexScan TI";
+window.scrollTo(0,0);};
+addEventListener('hashchange',go);go();
+document.querySelectorAll('.demo').forEach(b=>b.addEventListener('click',()=>say(b.dataset.msg)));
+document.querySelectorAll('.fc .acts .btn').forEach(b=>b.addEventListener('click',()=>{
+const card=b.closest('.fc');let s=card.querySelector('.status');
+if(!s){s=document.createElement('div');s.className='status';card.appendChild(s)}
+const t=b.textContent;
+s.textContent=t=="No estoy de acuerdo"?"Impugnado: enviado a revisión de un abogado del comité (demo).":"Marcado como: "+t+" (demo, sin efecto real).";}));
+}
+</script>
+</body>
+</html>
