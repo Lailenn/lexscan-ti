@@ -87,9 +87,6 @@ h1 .swoosh{position:absolute;left:28%;right:-2%;bottom:-.28em;height:.32em;color
 @keyframes ping{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.9);opacity:0}}
 @keyframes pulse{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.9;transform:scale(1.06)}}
 /* tipos de contrato */
-.types{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding-block:10px 70px;max-width:1500px}
-.types div{background:rgba(255,255,255,.92);border:1px solid #E5EDF9;border-radius:16px;box-shadow:0 14px 34px rgba(37,99,235,.08);min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:clamp(17px,1.3vw,20px);text-align:center;padding:16px}
-.types svg{color:var(--p)}
 /* secciones */
 section.band{padding-block:70px}
 h2{margin:0;font-size:clamp(30px,2.8vw,40px);letter-spacing:-.02em;font-weight:800;line-height:1.1;display:flex;align-items:center;gap:22px}
@@ -124,7 +121,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 .hgrid,.norm,.users{grid-template-columns:minmax(0,1fr)}
 h1 span{white-space:normal}
 .art{width:100%;max-width:780px;margin:10px auto 0}
-.types{grid-template-columns:repeat(2,minmax(0,1fr))}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
@@ -132,8 +128,7 @@ h1 span{white-space:normal}
 .lead{font-size:17px}
 .feats div{font-size:14px}.feats i{width:54px;height:54px}
 .ctas .btn{width:100%}
-.types,.steps,.users{grid-template-columns:minmax(0,1fr)}
-.types div{min-height:96px;font-size:18px}
+.steps,.users{grid-template-columns:minmax(0,1fr)}
 .cta{padding:28px 24px}
 .laws div{flex-direction:column;gap:2px}
 }
@@ -189,9 +184,8 @@ h1 span{white-space:normal}
 .art{animation:float 7s ease-in-out infinite,fadein 1s ease both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .feats i{transition:transform .25s}.feats div:hover i{transform:translateY(-4px) rotate(-4deg)}
-.types div,.users div,.laws div{transition:transform .25s,box-shadow .25s}
-.types div:hover,.users div:hover,.laws div:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(37,99,235,.14)}
-.types svg{transition:transform .3s}.types div:hover svg{transform:scale(1.12)}
+.users div,.laws div{transition:transform .25s,box-shadow .25s}
+.users div:hover,.laws div:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(37,99,235,.14)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:1000px){.slide{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px}.slide .big{width:110px;height:110px;border-radius:28px}.slide .big svg{width:50px;height:50px}}
@@ -202,6 +196,54 @@ h1 span{white-space:normal}
 .arw{display:none}.auto{margin-inline:0}.slide p{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.start,.tab.on .dot::after,.slide.on *,.hgrid>div:first-child>*{animation:none!important}.slides,.rail i{transition:none}.rv{opacity:1;transform:none;transition:none}.auto{display:none}}
+/* ===== tipos de contrato: tarjetas animadas + explicación ===== */
+.tipos{position:relative;z-index:1;padding-block:14px 70px}
+.tlabel{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 16px;font-size:17px}
+.tlabel b{font-weight:700;color:#1E3A8A}.tlabel span{color:var(--mute)}
+.tlabel span::before{content:"👆";margin-right:6px;display:inline-block;animation:tap 1.8s ease-in-out infinite}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.tcard{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;padding:20px 16px;border-radius:20px;border:1.5px solid #E5EDF9;background:rgba(255,255,255,.94);box-shadow:0 14px 34px rgba(37,99,235,.08);font:inherit;color:var(--ink);cursor:pointer;text-align:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s}
+.tcard::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:90%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 18%,transparent),transparent);opacity:0;transition:opacity .35s}
+.tcard::after{content:"";position:absolute;top:-30%;bottom:-30%;width:22%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg)}
+.tcard:hover,.tcard:focus-visible{transform:translateY(-8px);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 22px 44px color-mix(in srgb,var(--c) 22%,transparent);outline:none}
+.tcard:hover::before,.tcard:focus-visible::before{opacity:1}
+.tcard:hover::after{animation:shine .9s ease}
+.tcard:focus-visible{outline:3px solid #0F172A;outline-offset:3px}
+.tico{position:relative;width:68px;height:68px;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 65%,#fff),var(--c));box-shadow:0 12px 24px color-mix(in srgb,var(--c) 35%,transparent);flex:none}
+.tcard .tico{animation:bobi 3.6s ease-in-out infinite;animation-delay:var(--d)}
+.tcard .tico::after{content:"";position:absolute;inset:-6px;border-radius:24px;border:2px solid var(--c);opacity:0}
+.tcard:hover .tico::after{animation:ring 1.4s ease-out infinite}
+.tcard:hover .tico svg{animation:wig .6s ease}
+.tcard b{font-size:clamp(17px,1.3vw,20px);font-weight:600;position:relative}
+.tcard small{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--c);padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#fff);transition:gap .25s,background .25s}
+.tcard:hover small{gap:10px;background:color-mix(in srgb,var(--c) 18%,#fff)}
+@keyframes bobi{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* ventana de explicación */
+.tdlg{width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(15,23,42,.35);overflow:auto}
+.tdlg::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(4px)}
+.tdlg[open]{animation:dlg .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.tdhead{display:flex;align-items:center;gap:16px;padding:24px 24px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,#fff),#fff 70%);border-bottom:1px solid #EEF3FB;position:sticky;top:0}
+.tdhead small{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.tdhead h3{margin:2px 0 0;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em}
+.tdx{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid #E3ECF8;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.tdx:hover{background:#F0F6FF}
+.tdbody{padding:8px 24px 6px}
+.tdbody h4{margin:18px 0 6px;font-size:15px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.05em}
+.tdbody p{margin:0;font-size:17px;line-height:1.55;color:var(--mute)}
+.tdbody ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tdbody li{display:flex;gap:10px;font-size:16px;line-height:1.45}
+.tdbody li::before{content:"⚠";flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:#FFF4D6;color:#8A5A00}
+.tdbody blockquote{margin:0;padding:14px 16px;border-left:4px solid #C62828;background:#FDECEA;border-radius:0 12px 12px 0;font-size:16px;line-height:1.5;font-style:italic}
+.tdbody blockquote b{display:block;font-style:normal;font-size:13px;color:#C62828;margin-top:6px}
+.tdfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 24px 24px}
+.tdfoot span{font-size:14px;color:var(--mute)}
+.tdfoot .btn{min-height:48px;font-size:16px;padding:0 22px}
+@media(max-width:1000px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.types{grid-template-columns:minmax(0,1fr)}.tcard{min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;padding:14px 16px}.tcard small{margin-left:auto}.tico{width:52px;height:52px;border-radius:16px}.tcard .tico svg{width:26px;height:26px}.tdfoot .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.tcard .tico,.tcard:hover::after,.tcard:hover .tico::after,.tcard:hover .tico svg,.tlabel span::before,.tdlg[open]{animation:none!important}}
 </style>
 </head>
 <body>
@@ -258,12 +300,25 @@ h1 span{white-space:normal}
 </div>
 </div>
 
-<div class="wrap types" aria-label="Tipos de contrato compatibles">
-<div><svg class="ico" width="50" height="50" viewBox="0 0 24 24" style="stroke-width:1.5"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Licencias de software</div>
-<div><svg class="ico" width="50" height="50" viewBox="0 0 24 24" style="stroke-width:1.5"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Servicios en la nube</div>
-<div><svg class="ico" width="50" height="50" viewBox="0 0 24 24" style="stroke-width:1.5"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>Desarrollo a la medida</div>
-<div><svg class="ico" width="50" height="50" viewBox="0 0 24 24" style="stroke-width:1.5"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>SLA y NDA</div>
+<div class="wrap tipos" id="tipos">
+<p class="tlabel"><b>Tipos de contrato que revisa</b><span>Toca uno para saber qué es y por qué se revisa</span></p>
+<div class="types">
+<button type="button" class="tcard" data-t="0" style="--c:#2563EB;--d:0s"><span class="tico"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" style="stroke-width:1.8"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><b>Licencias de software</b><small>¿Qué es? <svg class="ico" width="16" height="16" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></small></button>
+<button type="button" class="tcard" data-t="1" style="--c:#0EA5E9;--d:-1.2s"><span class="tico"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" style="stroke-width:1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><b>Servicios en la nube</b><small>¿Qué es? <svg class="ico" width="16" height="16" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></small></button>
+<button type="button" class="tcard" data-t="2" style="--c:#0D9488;--d:-2.4s"><span class="tico"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" style="stroke-width:1.8"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><b>Desarrollo a la medida</b><small>¿Qué es? <svg class="ico" width="16" height="16" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></small></button>
+<button type="button" class="tcard" data-t="3" style="--c:#1E40AF;--d:-3.6s"><span class="tico"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" style="stroke-width:1.8"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><b>SLA y NDA</b><small>¿Qué es? <svg class="ico" width="16" height="16" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></small></button>
 </div>
+</div>
+<dialog class="tdlg" id="tdlg" aria-labelledby="tdTitle">
+<div class="tdhead"><span class="tico" id="tdIco"></span><div><small>Tipo de contrato</small><h3 id="tdTitle"></h3></div>
+<button type="button" class="tdx" id="tdClose" aria-label="Cerrar"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="tdbody">
+<h4>¿Qué es?</h4><p id="tdWhat"></p>
+<h4>¿Por qué LexScan TI lo revisa?</h4><p id="tdWhy"></p><ul id="tdRisks"></ul>
+<h4>Ejemplo de cláusula que marcaría</h4><blockquote id="tdEx"></blockquote>
+</div>
+<div class="tdfoot"><span>LexScan TI solo revisa contratos de tecnología.</span><a class="btn bp" href="sistema.html#subir">Subir un contrato de este tipo</a></div>
+</dialog>
 </section>
 
 <section class="band white" id="como"><div class="wrap">
@@ -359,9 +414,32 @@ go(0);flow.classList.add('paused');
 if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){if(!flow.matches(':hover'))flow.classList.toggle('paused',!e.isIntersecting)})},{threshold:.35}).observe(flow);}else flow.classList.remove('paused');
 // aparición suave de secciones al hacer scroll
 if(!reduce&&'IntersectionObserver' in window){
-var els=document.querySelectorAll('section.band h2,section.band .sub,.types>div,.users>div,.scope,.laws>div,.cta');
+var els=document.querySelectorAll('section.band h2,section.band .sub,.users>div,.scope,.laws>div,.cta');
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 els.forEach(function(el){var p=el.parentNode,idx=Array.prototype.indexOf.call(p.children,el);el.classList.add('rv');el.style.setProperty('--d',(Math.min(idx,5)*0.09)+'s');io.observe(el)});}
+})();
+</script>
+<script>
+(function(){
+// Explicación de cada tipo de contrato (riesgos tomados del Documento técnico)
+var T=[
+{n:"Licencias de software",w:"Es el permiso que da el dueño de un programa para que la empresa lo use: por ejemplo, un antivirus, un sistema contable o la paquetería de oficina. La empresa no compra el programa, paga por usarlo bajo ciertas condiciones.",y:"Suelen venir redactadas por el proveedor y a su favor. LexScan TI busca:",r:["Renovación automática sin aviso","Limitación total de la responsabilidad del proveedor","Penalizaciones altas por terminar antes","Falta de cláusulas mínimas esperadas"],e:"«La licencia se renovará automáticamente por períodos iguales si el CLIENTE no notifica su terminación con 180 días de anticipación.»",l:"Riesgo alto · Renovación automática"},
+{n:"Servicios en la nube",w:"Es cuando la empresa usa programas o guarda su información en los servidores de un proveedor a través de internet: correo, respaldos, sistemas en línea o almacenamiento de archivos.",y:"Los datos de la empresa y de personas salen de sus manos. LexScan TI busca:",r:["Datos alojados fuera del país sin garantías (Ley para la Protección de Datos Personales)","Falta de aviso ante incidentes de seguridad (Ley de Ciberseguridad)","Limitación total de responsabilidad ante fugas o fallas"],e:"«Los datos del CLIENTE podrán almacenarse en cualquier centro de datos del PROVEEDOR.»",l:"Riesgo medio · Datos personales y ubicación"},
+{n:"Desarrollo a la medida",w:"Es el contrato para que un proveedor cree un sistema, una página web o una aplicación hecha especialmente para la empresa.",y:"Lo más delicado es quién se queda con lo que se programó. LexScan TI busca:",r:["Propiedad del código a favor del proveedor (Ley de Propiedad Intelectual)","Penalizaciones altas o desequilibradas","Terminación del contrato sin reglas claras"],e:"«Todo el código fuente desarrollado será propiedad exclusiva del PROVEEDOR.»",l:"Riesgo alto · Propiedad intelectual"},
+{n:"SLA y NDA",w:"El SLA (acuerdo de nivel de servicio) fija qué tan bien debe funcionar un servicio: tiempo disponible y tiempo de respuesta del soporte técnico. El NDA (acuerdo de confidencialidad) obliga a no revelar la información que se comparte.",y:"Si están mal redactados, no protegen lo que prometen. LexScan TI busca:",r:["Niveles de servicio sin consecuencias si el proveedor no cumple","Confidencialidad que solo obliga a una de las partes","Falta de cláusulas mínimas esperadas"],e:"«El PROVEEDOR hará sus mejores esfuerzos para mantener el servicio disponible, sin que su incumplimiento genere responsabilidad alguna.»",l:"Riesgo alto · Nivel de servicio"}];
+var dlg=document.getElementById('tdlg');if(!dlg)return;
+var $=function(id){return document.getElementById(id)},last;
+document.querySelectorAll('.tcard').forEach(function(b){b.addEventListener('click',function(){
+var t=T[+b.dataset.t];last=b;
+dlg.style.setProperty('--c',b.style.getPropertyValue('--c'));
+$('tdIco').innerHTML=b.querySelector('.tico').innerHTML;
+$('tdTitle').textContent=t.n;$('tdWhat').textContent=t.w;$('tdWhy').textContent=t.y;
+$('tdRisks').innerHTML=t.r.map(function(x){return '<li>'+x+'</li>'}).join('');
+$('tdEx').innerHTML=t.e+'<b>'+t.l+'</b>';
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});});
+function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');if(last)last.focus();}
+$('tdClose').addEventListener('click',close);
+dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
 })();
 </script>
 </body>
