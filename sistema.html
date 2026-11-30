@@ -563,6 +563,78 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 .revp{min-height:38px;border-radius:999px;padding:0 20px}
 .mtab .acc .revb,.mtab .acc .revp{min-width:122px;justify-content:center}
 .mtab .dl.imp{background:#FFF4DB;color:#92400E}
+/* ===== configuración ===== */
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.ctab{display:inline-flex;align-items:center;gap:10px;border:0;background:none;border-radius:12px;padding:11px 18px;font:500 15.5px Outfit,sans-serif;color:#334155;cursor:pointer}
+.ctab svg{width:20px;height:20px}
+.ctab:hover{background:#EEF3FB}
+.ctab.on{background:linear-gradient(180deg,#2F67E8,#1D4ED8);color:#fff;font-weight:600;box-shadow:0 8px 18px rgba(29,78,216,.28)}
+.cpane{display:none}.cpane.on{display:block;animation:up .35s ease both}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cc{border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(37,99,235,.06)}
+.cch{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cch>div{flex:1;min-width:200px}.cch h2{font-size:19px}.cch p{color:var(--mute);font-size:14px;margin-top:4px}
+.cci{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#EAF1FF;color:#1D4ED8}
+.cci svg{width:26px;height:26px}.cci.sm{width:44px;height:44px;border-radius:12px}.cci.sm svg{width:22px;height:22px}
+.upd{font-size:13px;color:var(--mute);white-space:nowrap}
+.addu{min-height:40px;border-radius:12px;padding:0 16px}
+.crows{display:grid}
+.crow{display:flex;align-items:center;gap:14px;margin:0;padding:13px 4px;border-top:1px solid var(--line);font-weight:500;font-size:15px;cursor:pointer}
+.crow input{width:22px;height:22px;accent-color:#1D4ED8;flex:none;margin:0}
+.cfoot{display:flex;justify-content:flex-end;margin-top:12px}
+.cfoot .btn{border-radius:12px}
+.srows{display:grid}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 2px;border-top:1px solid var(--line);font-size:15px}
+.srow>span:first-child{font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.srow>span:last-child:not(:first-child){color:var(--mute);text-align:right;font-size:14px}
+.inf{font-style:normal;width:18px;height:18px;border-radius:50%;border:1.5px solid #64748B;color:#64748B;font-size:11px;font-weight:700;display:inline-grid;place-items:center;cursor:help}
+.okp{color:#15803D!important;font-weight:600}
+.sw{position:relative;flex:none;width:52px;height:30px;margin:0;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:#CBD5E1;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.25);transition:transform .2s}
+.sw input:checked+i{background:#1D4ED8}.sw input:checked+i::after{transform:translateX(22px)}
+.sw input:focus-visible+i{outline:3px solid #93C5FD;outline-offset:2px}
+.sel3{margin:0;display:inline-flex;border:1px solid #DCE6F5;border-radius:10px;background:#fff;padding:0 10px}
+.sel3 select{border:0;outline:none;background:transparent;font:500 14.5px Outfit,sans-serif;color:var(--ink);padding:8px 0;cursor:pointer}
+.utab thead th{background:#F5F8FD;border:0;padding:11px 10px}
+.utab thead th:first-child{border-radius:10px 0 0 10px}.utab thead th:last-child{border-radius:0 10px 10px 0}
+.utab td{vertical-align:middle;padding:11px 10px;font-size:14px}
+.utab td:nth-child(2){font-size:12.5px;color:var(--mute)}.utab td:nth-child(4){min-width:140px}
+.un{display:inline-flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap}
+.un i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(150deg,#3B82F6,#1D4ED8)}
+.lrow{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);margin-top:12px;transition:border-color .2s,background .2s}
+.lrow:hover{border-color:#9EBBEF;background:#F7FAFF}
+.lrow>div{flex:1}.lrow b{display:block;font-size:15.5px}.lrow small{display:block;color:var(--mute);font-size:13.5px}
+.lrow em{font-style:normal;font-weight:700;white-space:nowrap}.lrow em.lk{color:#1D4ED8;text-decoration:underline}
+.lrow .ar{font-size:22px;color:#334155}
+@media(max-width:1100px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.srow{flex-wrap:wrap}.srow>span:last-child:not(:first-child){text-align:left}}
+/* ===== ficha del sistema ===== */
+.ania{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:#166534;background:#EAF7EF;border:1px solid #CDEBD8;border-radius:999px;padding:10px 18px}
+.fstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:0;align-items:center;border-radius:20px;padding:20px 22px;margin-bottom:20px;box-shadow:0 10px 28px rgba(37,99,235,.06)}
+.fstat>div{display:flex;align-items:center;gap:16px;padding:0 18px;border-right:1px solid var(--line)}
+.fstat>div:first-child{padding-left:0}
+.fstat p{margin:0;font-size:14.5px;color:#334155}.fstat b{display:block;font-size:32px;line-height:1.05;color:var(--ink);letter-spacing:-.02em}
+.fstat small{padding-left:22px;color:var(--mute);font-size:13px;line-height:1.5}
+.fg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fg3 .cch{align-items:center}
+.fg3 .cch h2{font-size:18px}
+.ftx{font-size:15px;line-height:1.6;margin:0}
+.fnote{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#EEF4FF;color:#1D4ED8;font-weight:600;font-size:15px;line-height:1.45}
+.fnote svg{flex:none;margin-top:1px}
+.fl3{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fl3 li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5}
+.fl3 li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:#1D4ED8}
+.lvl{font-size:13px;font-weight:700;color:#92400E;background:#FFF4DB;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.fh3{margin:16px 0 8px;font-size:15.5px}
+.fck{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fck li{display:flex;gap:10px;font-size:14.5px;line-height:1.45}
+.fck li::before{content:"✓";color:#1D4ED8;font-weight:800}
+.gbtn{margin-top:16px;border:1.5px solid #BBD0F5;background:#fff;cursor:pointer;font:600 15px Outfit,sans-serif}
+.fg3 .lawrow{font-size:13.5px}
+@media(max-width:1300px){.fg3{grid-template-columns:repeat(2,minmax(0,1fr))}.fstat{grid-template-columns:repeat(3,minmax(0,1fr))}.fstat small{grid-column:1/-1;padding:14px 0 0}.fstat>div:nth-child(3){border-right:0}}
+@media(max-width:800px){.fg3,.fstat{grid-template-columns:minmax(0,1fr)}.fstat>div{border:0;padding:8px 0}}
 </style>
 </head>
 <body>
@@ -580,7 +652,7 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 <symbol id="i-rev" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="i-log" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 
 <div class="proto"><a class="home" href="index.html">← Inicio</a><b>Prototipo visual NO FUNCIONAL</b><span>Datos ficticios · Solo demostrativo</span>
@@ -972,52 +1044,127 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 
 <!-- 8. FICHA -->
 <section class="screen" id="s-ficha">
-<div class="head"><div><h1>Ficha del sistema</h1><p>Transparencia conforme al Art. 18 de la Ley de Fomento a Inteligencia Artificial y Tecnologías.</p></div><span class="pill v">Inscrito ante la ANIA · N.º RN-IA-2026-0388</span></div>
-<div class="fi">
-<div class="card"><h2>Qué hace</h2><p style="margin-top:8px">Lee contratos de tecnología, separa sus cláusulas, las clasifica, asigna un nivel de riesgo y sugiere redacciones citando la ley o la política interna usada. <b>No firma, no negocia y no emite opiniones jurídicas vinculantes.</b></p>
-<h3 style="margin-top:16px">Tipos de contrato admitidos</h3><ul><li>Licencia de software</li><li>Servicios en la nube</li><li>Desarrollo a la medida</li><li>Acuerdos de nivel de servicio (SLA)</li><li>Acuerdos de confidencialidad (NDA)</li></ul></div>
-<div class="card"><h2>Tasa de acierto medida</h2><div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:12px">
-<div><div class="big">91 %</div><small style="color:var(--mute)">Clasificación de cláusulas</small></div>
-<div><div class="big">86 %</div><small style="color:var(--mute)">Nivel de riesgo</small></div></div>
-<p style="font-size:14px;color:var(--mute);margin-top:12px">Medido sobre 1 200 cláusulas etiquetadas por abogados (prueba de octubre de 2026). Entrenado con contratos modelo públicos y contratos anonimizados con autorización.</p></div>
-<div class="card"><h2>Limitaciones conocidas</h2><ul><li>No revisa contratos fuera del área de TI (laborales, arrendamientos, etc.).</li><li>Puede fallar con documentos escaneados de mala calidad.</li><li>Puede marcar como riesgosas cláusulas estándar (falsos positivos).</li><li>La base legal está actualizada solo a la fecha indicada.</li><li>Un semáforo verde no garantiza que el contrato sea seguro.</li></ul></div>
-<div class="card"><h2>Base legal consultada</h2><p style="font-size:14px;color:var(--mute);margin:4px 0 8px">Última actualización: 15 de noviembre de 2026</p>
+<div class="ihead">
+<div class="it"><span class="iti"><svg><use href="#i-info"/></svg></span><div><h1>Ficha del sistema</h1><p>Transparencia conforme al Art. 18 de la Ley de Fomento a Inteligencia Artificial y Tecnologías.</p></div></div>
+<span class="ania"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Inscrito ante la ANIA · N.º RN-IA-2026-0388</span>
+</div>
+<div class="card fstat">
+<div><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><p><b>91 %</b>Clasificación de cláusulas</p></div>
+<div><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><p><b>86 %</b>Nivel de riesgo</p></div>
+<div><span class="cci"><svg><use href="#i-doc"/></svg></span><p><b>1 200</b>Cláusulas etiquetadas</p></div>
+<small>Tasa de acierto medida sobre 1 200 cláusulas etiquetadas por abogados (prueba de octubre de 2026). Entrenado con contratos modelo públicos y contratos anonimizados con autorización.</small>
+</div>
+<div class="fg3">
+<div class="card cc"><div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4M10 8l-2 2 2 2M14 8l2 2-2 2"/></svg></span><div><h2>¿Qué hace?</h2></div></div>
+<p class="ftx">Lee contratos de tecnología, separa sus cláusulas, las clasifica, asigna un nivel de riesgo y sugiere redacciones citando la ley o la política interna usada.</p>
+<p class="fnote"><svg width="20" height="20"><use href="#i-info"/></svg>No firma, no negocia y no emite opiniones jurídicas vinculantes.</p></div>
+<div class="card cc"><div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><div><h2>Tipos de contrato admitidos</h2></div></div>
+<ul class="fl3"><li>Licencia de software</li><li>Servicios en la nube</li><li>Desarrollo a la medida</li><li>Acuerdos de nivel de servicio (SLA)</li><li>Acuerdos de confidencialidad (NDA)</li></ul></div>
+<div class="card cc"><div class="cch"><span class="cci"><svg><use href="#i-warn2"/></svg></span><div><h2>Limitaciones conocidas</h2></div></div>
+<ul class="fl3"><li>No revisa contratos fuera del área de TI (laborales, arrendamientos, etc.).</li><li>Puede fallar con documentos escaneados de mala calidad.</li><li>Puede marcar como riesgosas cláusulas estándar (falsos positivos).</li><li>La base legal está actualizada solo a la fecha indicada.</li><li>Un semáforo verde no garantiza que el contrato sea seguro.</li></ul></div>
+<div class="card cc"><div class="cch"><span class="cci"><svg><use href="#logo"/></svg></span><div><h2>Base legal consultada</h2><p>Última actualización: 15 de noviembre de 2026</p></div></div>
 <div class="lawrow"><span>Ley de Fomento a Inteligencia Artificial y Tecnologías</span><span class="nw">D.O. 03/03/2025</span></div>
 <div class="lawrow"><span>Ley para la Protección de Datos Personales</span><span class="nw">D.O. 15/11/2024</span></div>
 <div class="lawrow"><span>Ley de Ciberseguridad y Seguridad de la Información</span><span class="nw">D.O. 15/11/2024</span></div>
-<div class="lawrow"><span>Código de Comercio · Ley de Propiedad Intelectual · Ley de Protección al Consumidor</span><span class="nw">Vigentes</span></div></div>
-<div class="card"><h2>Clasificación de riesgo: <span style="color:var(--amb)">Medio</span></h2>
-<p style="font-size:14px;margin-top:8px">Trata datos personales y confidenciales e influye en decisiones económicas, pero <b>nunca decide solo</b>: un abogado valida cada informe (humano en el circuito).</p>
-<h3 style="margin-top:14px">Datos de entrenamiento</h3><ul><li>Contratos modelo públicos y contratos anonimizados con autorización</li><li>Etiquetas elaboradas por abogados</li><li>No usa datos sensibles ni redes sociales</li></ul></div>
-<div class="card"><h2>Sus derechos y ayuda</h2><ul>
-<li>Botón <b>«No estoy de acuerdo»</b> en cada señalamiento: el caso pasa a un abogado del comité.</li>
-<li>Canal para solicitar acceso, rectificación, eliminación u oposición al tratamiento de datos.</li>
-<li>Guía corta y video de inducción para interpretar el semáforo.</li></ul>
-<button class="btn g sm demo" style="margin-top:12px" data-msg="Guía de uso (demo): cómo leer el semáforo y por qué no confiar ciegamente en el verde.">Ver guía de uso</button></div>
+<div class="lawrow"><span>Código de Comercio, Ley de Propiedad Intelectual y Ley de Protección al Consumidor</span><span class="nw">Vigentes</span></div></div>
+<div class="card cc"><div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 17v-5M12 17V8M16 17v-8"/></svg></span><div><h2>Clasificación de riesgo</h2></div><span class="lvl">Nivel: Medio</span></div>
+<p class="ftx">Trata datos personales y confidenciales e influye en decisiones económicas, pero <b>nunca decide solo</b>: un abogado valida cada informe (humano en el circuito).</p>
+<h3 class="fh3">Datos de entrenamiento</h3>
+<ul class="fck"><li>Contratos modelo públicos y contratos anonimizados con autorización</li><li>Etiquetas elaboradas por abogados</li><li>No usa datos sensibles ni redes sociales</li></ul></div>
+<div class="card cc"><div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3"/></svg></span><div><h2>Sus derechos y ayuda</h2></div></div>
+<ul class="fl3"><li>Botón <b>«No estoy de acuerdo»</b> en cada señalamiento: el caso pasa a un abogado del comité.</li><li>Canal para solicitar acceso, rectificación, eliminación u oposición al tratamiento de datos.</li><li>Guía corta y video de inducción para interpretar el semáforo.</li></ul>
+<button type="button" class="revb demo gbtn" data-msg="Guía de uso (demo): cómo leer el semáforo y por qué no confiar ciegamente en el verde.">Ver guía de uso <span aria-hidden="true">↗</span></button></div>
 </div>
 </section>
 
 <!-- CONFIGURACIÓN -->
 <section class="screen" id="s-config">
-<div class="head"><div><h1>Configuración</h1><p>Opciones de la empresa usuaria (solo administrador).</p></div></div>
-<div class="fi">
-<div class="card"><h2>Políticas internas</h2><p style="font-size:14px;color:var(--mute);margin:4px 0 12px">La IA las usa como referencia al evaluar cláusulas.</p>
-<label class="check"><input type="checkbox" checked>No aceptamos renovación automática</label>
-<label class="check" style="margin-top:8px"><input type="checkbox" checked>Datos alojados solo en países autorizados</label>
-<label class="check" style="margin-top:8px"><input type="checkbox" checked>El código desarrollado a la medida es propiedad del cliente</label></div>
-<div class="card"><h2>Seguridad y datos</h2>
-<div class="lawrow"><span>Doble factor obligatorio</span><b>Activado</b></div>
-<div class="lawrow"><span>Conservación de contratos originales</span><b>90 días</b></div>
-<div class="lawrow"><span>Umbral de revisión obligatoria</span><b>Confianza &lt; 75 %</b></div>
-<div class="lawrow"><span>Usar contratos para entrenar</span><b>Solo con autorización</b></div></div>
-<div class="card"><h2>Usuarios y permisos</h2>
-<div class="lawrow"><span>María Rivas · Responsable de TI</span><b>Sube contratos</b></div>
-<div class="lawrow"><span>Lic. Ana Lucía Romero · Abogada</span><b>Revisa y aprueba</b></div>
-<div class="lawrow"><span>Roberto Alvarado · Administrador</span><b>Gestiona todo</b></div>
-<button class="btn g sm demo" style="margin-top:10px" data-msg="Demo: aquí se agregarían usuarios y se asignarían roles.">Agregar usuario</button></div>
-<div class="card"><h2>Plantillas y bitácoras</h2>
-<div class="lawrow"><span>Lista de cláusulas mínimas por tipo de contrato</span><b>5 plantillas</b></div>
-<div class="lawrow"><span>Bitácora de auditoría</span><a href="#bitacora">Ver bitácora</a></div></div>
+<div class="it" style="margin-bottom:20px"><span class="iti"><svg><use href="#i-cog"/></svg></span><div><h1>Configuración</h1><p>Administra las políticas, la seguridad, los usuarios y las plantillas del sistema (solo administrador).</p></div></div>
+<div class="ctabs" role="tablist">
+<button type="button" class="ctab on" data-c="gen"><svg><use href="#i-cog"/></svg>General</button>
+<button type="button" class="ctab" data-c="not"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Notificaciones</button>
+<button type="button" class="ctab" data-c="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Respaldo y recuperación</button>
+<button type="button" class="ctab" data-c="his"><svg><use href="#i-rev"/></svg>Historial de cambios</button>
+</div>
+
+<div class="cpane on" id="cp-gen">
+<div class="cgrid">
+<div class="card cc">
+<div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h2>Políticas internas</h2><p>Reglas de la empresa que la IA usa como referencia al evaluar cláusulas.</p></div><small class="upd">Última actualización: 27 nov 2026</small></div>
+<div class="crows">
+<label class="crow"><input type="checkbox" checked><span>No aceptamos renovación automática</span></label>
+<label class="crow"><input type="checkbox" checked><span>Datos alojados solo en países autorizados</span></label>
+<label class="crow"><input type="checkbox" checked><span>El código desarrollado a la medida es propiedad del cliente</span></label>
+<label class="crow"><input type="checkbox" checked><span>Notificar incidentes de seguridad en máximo 48 horas</span></label>
+</div>
+<div class="cfoot"><button type="button" class="btn g demo" data-msg="Demo: aquí se agregarían o editarían las políticas internas."><svg width="18" height="18"><use href="#i-pen"/></svg>Editar políticas</button></div>
+</div>
+
+<div class="card cc">
+<div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><h2>Seguridad y protección de datos</h2><p>Controles de acceso y tratamiento de la información.</p></div></div>
+<div class="srows">
+<div class="srow"><span>Autenticación de dos factores (2FA)</span><label class="sw"><input type="checkbox" checked aria-label="Autenticación de dos factores"><i></i></label></div>
+<div class="srow"><span>Conservación de contratos originales</span><label class="sel3"><select aria-label="Conservación de contratos originales"><option>90 días</option><option>60 días</option><option>180 días</option></select></label></div>
+<div class="srow"><span>Umbral de revisión obligatoria</span><label class="sel3"><select aria-label="Umbral de revisión obligatoria"><option>Confianza &lt; 75 %</option><option>Confianza &lt; 80 %</option><option>Confianza &lt; 85 %</option></select></label></div>
+<div class="srow"><span>Uso de contratos para entrenar la IA <i class="inf" title="Solo con autorización escrita de la empresa dueña del contrato y con los datos anonimizados.">i</i></span><label class="sw"><input type="checkbox" aria-label="Uso de contratos para entrenar la IA"><i></i></label></div>
+<div class="srow"><span>Cifrado de documentos</span><span class="okp">✓ En tránsito y en almacenamiento</span></div>
+</div>
+</div>
+
+<div class="card cc">
+<div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h2>Usuarios y permisos</h2><p>Quién puede entrar al sistema y qué puede hacer.</p></div>
+<button type="button" class="btn p sm demo addu" data-msg="Demo: aquí se agregaría un usuario y se le asignaría un rol."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Agregar usuario</button></div>
+<div class="scroll"><table class="stack utab"><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Permisos</th><th><span class="sr">Acciones</span></th></tr></thead><tbody>
+<tr><td data-l="Usuario"><span class="un"><i>MR</i>María Rivas</span></td><td data-l="Correo">mrivas@empresa-demo.com.sv</td><td data-l="Rol"><label class="sel3"><select aria-label="Rol de María Rivas"><option selected>Responsable de TI</option><option>Abogado</option><option>Administrador</option></select></label></td><td data-l="Permisos">Subir y ver informes</td><td><button type="button" class="kbtn demo" aria-label="Más acciones" data-msg="Demo: editar o desactivar el usuario.">⋮</button></td></tr>
+<tr><td data-l="Usuario"><span class="un"><i>AR</i>Ana Lucía Romero</span></td><td data-l="Correo">aromero@empresa-demo.com.sv</td><td data-l="Rol"><label class="sel3"><select aria-label="Rol de Ana Lucía Romero"><option>Responsable de TI</option><option selected>Abogado</option><option>Administrador</option></select></label></td><td data-l="Permisos">Revisar, corregir y aprobar</td><td><button type="button" class="kbtn demo" aria-label="Más acciones" data-msg="Demo: editar o desactivar el usuario.">⋮</button></td></tr>
+<tr><td data-l="Usuario"><span class="un"><i>RA</i>Roberto Alvarado</span></td><td data-l="Correo">ralvarado@empresa-demo.com.sv</td><td data-l="Rol"><label class="sel3"><select aria-label="Rol de Roberto Alvarado"><option>Responsable de TI</option><option>Abogado</option><option selected>Administrador</option></select></label></td><td data-l="Permisos">Gestión total</td><td><button type="button" class="kbtn demo" aria-label="Más acciones" data-msg="Demo: editar o desactivar el usuario.">⋮</button></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card cc">
+<div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><div><h2>Plantillas y bitácoras</h2><p>Plantillas de cláusulas mínimas y registros de auditoría.</p></div></div>
+<a class="lrow demo" href="#config" data-msg="Demo: lista de cláusulas mínimas para licencia, nube, desarrollo, SLA y NDA."><span class="cci sm"><svg><use href="#i-doc"/></svg></span><div><b>Plantillas de contratos</b><small>Lista de cláusulas mínimas por tipo de contrato.</small></div><em>5 plantillas</em><span class="ar">›</span></a>
+<a class="lrow" href="#bitacora"><span class="cci sm"><svg><use href="#i-rev"/></svg></span><div><b>Bitácora de auditoría</b><small>Registro inalterable de cada análisis, decisión y cambio.</small></div><em class="lk">Ver bitácora</em><span class="ar">›</span></a>
+</div>
+</div>
+</div>
+
+<div class="cpane" id="cp-not">
+<div class="card cc">
+<div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><h2>Notificaciones</h2><p>Qué avisos recibe cada rol.</p></div></div>
+<div class="srows">
+<div class="srow"><span>Avisar al abogado cuando haya un informe pendiente</span><label class="sw"><input type="checkbox" checked aria-label="Aviso de informe pendiente"><i></i></label></div>
+<div class="srow"><span>Avisar de cláusulas con riesgo alto</span><label class="sw"><input type="checkbox" checked aria-label="Aviso de riesgo alto"><i></i></label></div>
+<div class="srow"><span>Avisar al comité de impugnaciones «No estoy de acuerdo»</span><label class="sw"><input type="checkbox" checked aria-label="Aviso de impugnaciones"><i></i></label></div>
+<div class="srow"><span>Avisar de incidentes de seguridad (máximo 72 horas)</span><label class="sw"><input type="checkbox" checked aria-label="Aviso de incidentes"><i></i></label></div>
+<div class="srow"><span>Avisar cuando se actualice la base legal</span><label class="sw"><input type="checkbox" checked aria-label="Aviso de actualización legal"><i></i></label></div>
+</div>
+</div>
+</div>
+
+<div class="cpane" id="cp-res">
+<div class="card cc">
+<div class="cch"><span class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><div><h2>Respaldo y recuperación</h2><p>Copias de seguridad cifradas de los informes y la bitácora.</p></div>
+<button type="button" class="btn p sm demo addu" data-msg="Respaldo simulado: se crearía una copia cifrada ahora.">Respaldar ahora</button></div>
+<div class="srows">
+<div class="srow"><span>Último respaldo</span><span class="okp">✓ 28 nov 2026 · 02:00</span></div>
+<div class="srow"><span>Frecuencia</span><label class="sel3"><select aria-label="Frecuencia del respaldo"><option>Diaria</option><option>Semanal</option></select></label></div>
+<div class="srow"><span>Contenido</span><span>Informes, decisiones y bitácora (sin contratos originales tras 90 días)</span></div>
+<div class="srow"><span>Ubicación</span><span>Servidores con criterios de la ACE</span></div>
+</div>
+</div>
+</div>
+
+<div class="cpane" id="cp-his">
+<div class="card cc">
+<div class="cch"><span class="cci"><svg><use href="#i-rev"/></svg></span><div><h2>Historial de cambios</h2><p>Cambios de configuración y del modelo, aprobados por el comité.</p></div></div>
+<ol class="tl">
+<li><span class="td"></span><div><b>Políticas internas actualizadas</b><span>R. Alvarado · se agregó la notificación de incidentes en 48 horas</span></div><time>27 nov · 09:10</time></li>
+<li><span class="td"></span><div><b>Modelo actualizado de v2.2 a v2.3</b><span>R. Alvarado · acta del comité N.º 11</span></div><time>24 nov · 14:30</time></li>
+<li><span class="td"></span><div><b>Base legal actualizada</b><span>Equipo técnico · revisión mensual del Diario Oficial</span></div><time>15 nov · 08:00</time></li>
+<li><span class="td"></span><div><b>Umbral de revisión fijado en confianza menor al 75 %</b><span>Comité de IA y cumplimiento</span></div><time>02 nov · 11:20</time></li>
+</ol>
+</div>
 </div>
 </section>
 
@@ -1150,6 +1297,8 @@ const side=document.getElementById('side'),stog=document.getElementById('stog');
 const setSide=o=>{side.classList.toggle('open',o);stog.setAttribute('aria-expanded',o);stog.setAttribute('aria-label',o?'Ocultar nombres del menú':'Mostrar nombres del menú');try{localStorage.setItem('lx-side',o?'1':'0')}catch(e){}};
 let so=false;try{so=localStorage.getItem('lx-side')==='1'}catch(e){}
 setSide(so);stog.addEventListener('click',()=>setSide(!side.classList.contains('open')));
+// configuración: pestañas
+document.querySelectorAll('.ctab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.ctab').forEach(x=>x.classList.toggle('on',x==t));document.querySelectorAll('.cpane').forEach(p=>p.classList.toggle('on',p.id=='cp-'+t.dataset.c));}));
 // informe preliminar: pestañas, un hallazgo abierto a la vez y zoom del contrato
 document.querySelectorAll('.tab2').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab2').forEach(x=>x.classList.toggle('on',x==t));document.querySelectorAll('.tpane').forEach(p=>p.classList.toggle('on',p.id=='tp-'+t.dataset.tab));}));
 const fcs=document.querySelectorAll('#tp-hz .fc');fcs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)fcs.forEach(o=>{if(o!==d)o.open=false})}));
