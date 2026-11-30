@@ -323,6 +323,16 @@ body.kbd .law summary:focus-visible{outline:3px solid #2563EB;outline-offset:2px
 .law.na .an{background:#94A3B8}.law.na .lt b{color:#475569}
 @media(max-width:600px){.law summary{flex-wrap:wrap;padding:16px}.yr{display:none}.arts{padding:6px 14px 16px}.arts li{grid-template-columns:minmax(0,1fr);gap:6px}.an{justify-self:start}.why{margin-inline:16px}}
 @media(prefers-reduced-motion:reduce){.law[open] .arts,.law[open] .why{animation:none}.chev{transition:none}}
+/* ===== fondo animado de red y franja final con movimiento ===== */
+#net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 100%)}
+.cta{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#2563EB,#1E40AF 45%,#1E3A8A 70%,#2563EB);background-size:220% 220%;animation:ctabg 10s ease-in-out infinite}
+.cta::before,.cta::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.cta::before{width:340px;height:340px;right:8%;top:-170px;background:radial-gradient(closest-side,rgba(125,211,252,.45),transparent);animation:ctab1 9s ease-in-out infinite}
+.cta::after{width:260px;height:260px;left:30%;bottom:-150px;background:radial-gradient(closest-side,rgba(147,197,253,.35),transparent);animation:ctab1 12s ease-in-out -4s infinite reverse}
+.cta .btn{transition:transform .2s,box-shadow .2s}.cta .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(15,23,42,.25)}
+@keyframes ctabg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes ctab1{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,40px)}}
+@media(prefers-reduced-motion:reduce){.cta,.cta::before,.cta::after{animation:none}}
 </style>
 </head>
 <body>
@@ -602,6 +612,25 @@ requestAnimationFrame(step);})();
 // normativa: solo se abre la ley que se toca (las demás se cierran)
 document.querySelectorAll(".law").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)document.querySelectorAll(".law").forEach(function(o){if(o!==d)o.open=false})})});
 addEventListener("keydown",function(e){if(e.key=="Tab")document.body.classList.add("kbd")});addEventListener("mousedown",function(){document.body.classList.remove("kbd")});
+</script>
+<canvas id="net" aria-hidden="true"></canvas>
+<script>
+// Fondo animado: red de puntos que se conectan (se detiene si la persona prefiere menos movimiento)
+(function(){var cv=document.getElementById('net');if(!cv||!cv.getContext)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){cv.remove();return;}
+var cx=cv.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2),mouse={x:-9999,y:-9999},run=true;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0);
+var n=Math.round(Math.min(90,Math.max(28,W*H/22000)));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.2+Math.random()*2.2});}
+function step(){if(!run)return;cx.clearRect(0,0,W,H);var L=Math.min(150,W/7);
+for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+var dx=p.x-mouse.x,dy=p.y-mouse.y,dm=Math.sqrt(dx*dx+dy*dy);if(dm<140){p.x+=dx/dm*.6;p.y+=dy/dm*.6;}
+for(var j=i+1;j<P.length;j++){var q=P[j],ex=p.x-q.x,ey=p.y-q.y,d=Math.sqrt(ex*ex+ey*ey);if(d<L){cx.strokeStyle='rgba(37,99,235,'+(0.22*(1-d/L)).toFixed(3)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();}}
+if(dm<180){cx.strokeStyle='rgba(14,165,233,'+(0.28*(1-dm/180)).toFixed(3)+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke();}
+cx.fillStyle='rgba(59,130,246,.6)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();}
+requestAnimationFrame(step);}
+addEventListener('resize',size);addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY});addEventListener('mouseout',function(){mouse.x=mouse.y=-9999});
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(step)});
+size();requestAnimationFrame(step);})();
 </script>
 </body>
 </html>
