@@ -379,6 +379,68 @@ table.sr{display:block}
 @media(max-width:1000px){.up2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.flow .sep{display:none}.flow a{padding:7px 12px 7px 8px;font-size:14px}.types2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.dicon{animation:none}}
+/* ===== informe preliminar ===== */
+.ihead{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.it{display:flex;gap:16px;align-items:center}
+.iti{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#EAF1FF;color:#1D4ED8}
+.iti svg{width:28px;height:28px}
+.it p{color:var(--mute);margin-top:6px}
+.istats{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:12px}
+.is{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;font-size:14px;color:#334155;min-width:150px}
+.is svg{width:26px;height:26px;flex:none}
+.is b{display:block;font-size:24px;line-height:1.1;color:var(--ink)}
+.is.r{background:#FDEEEE}.is.r svg{color:#DC2626}
+.is.a{background:#FFF6E0}.is.a svg{color:#D97706}
+.is.v{background:#E9F7EF}.is.v svg{color:#16A34A}
+.is.m{background:#EEF3FB}.is.m svg{color:#1D4ED8}
+.rep2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.rep2>.card{border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(37,99,235,.06)}
+.docw .fn{margin-left:auto;font-size:13.5px;font-weight:500;color:#334155}
+.docw .pg{font-size:13px;font-weight:600;background:#EEF3FB;color:#334155;border-radius:999px;padding:4px 12px}
+.docw .doc{position:static;border-radius:16px;box-shadow:inset 0 0 0 1px #E8EEF8;font-family:Outfit,system-ui,sans-serif;font-size:15.5px;line-height:1.75;transform-origin:top left;transition:font-size .2s}
+.docw .doc h3{font-family:Outfit,sans-serif;font-weight:700;font-size:17px}
+.docw .miss{display:flex;align-items:center;gap:8px;border-radius:10px;background:#FFF5F5;padding:10px 12px}
+.dbar{display:flex;align-items:center;gap:8px;margin-top:14px}
+.dbar span{font-size:14px;color:#334155;padding:0 6px}.dbar .sp{flex:1}
+.tb{width:40px;height:40px;border-radius:12px;border:1px solid #DCE6F5;background:#fff;color:#334155;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.tb:hover{background:#F1F6FF}
+.tabs{display:flex;gap:6px;padding:5px;background:#F1F5FC;border-radius:999px;margin-bottom:16px;flex-wrap:wrap}
+.tab2{flex:1;border:0;background:none;border-radius:999px;padding:10px 14px;font:600 14.5px Outfit,sans-serif;color:#334155;cursor:pointer;white-space:nowrap}
+.tab2.on{background:linear-gradient(180deg,#2F67E8,#1D4ED8);color:#fff;box-shadow:0 6px 14px rgba(29,78,216,.28)}
+.tpane{display:none}.tpane.on{display:grid;gap:12px;animation:up .35s ease both}
+.fw .fc{border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden}
+.fc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;flex-wrap:wrap}
+.fc summary::-webkit-details-marker{display:none}
+.fc summary:focus{outline:none}.fc summary:focus-visible{outline:3px solid #1D4ED8;outline-offset:-3px;border-radius:16px}
+.fc .fi{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.fc .fi svg{width:20px;height:20px}
+.fc .lv{font-size:17px}
+.fc .ct{font-size:12.5px;font-weight:600;color:#1E40AF;background:#E6EEFF;border-radius:999px;padding:4px 10px}
+.fc .cf{margin-left:auto;display:grid;gap:4px;min-width:120px;text-align:right}
+.fc .cf small{font-size:13px;font-weight:700;color:var(--ink)}
+.fc .cf i{display:block;height:5px;border-radius:5px;background:#E3EAF5;overflow:hidden}.fc .cf em{display:block;height:100%;background:#1D4ED8;border-radius:5px}
+.fc .cv{flex:none;width:28px;height:28px;position:relative;transition:transform .25s}
+.fc .cv::before{content:"";position:absolute;left:50%;top:42%;width:8px;height:8px;border-right:2.4px solid #334155;border-bottom:2.4px solid #334155;transform:translate(-50%,-50%) rotate(45deg)}
+.fc[open] .cv{transform:rotate(180deg)}
+.fb{padding:0 18px 16px 62px}
+.fb h4{margin:0;font-size:15.5px}
+.fb .q{margin:4px 0 10px;font-size:15px;line-height:1.5}
+.fb dl{margin:0;display:grid;gap:6px;font-size:14px}.fb dt{font-weight:700;font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}.fb dd{margin:0;line-height:1.5}
+.fw .f-r{background:#FFF8F8;border-color:#F6D3D3}.f-r .fi{color:#DC2626}.f-r .lv{color:#B91C1C}
+.fw .f-a{background:#FFFBF0;border-color:#F3E2B6}.f-a .fi{color:#D97706}.f-a .lv{color:#92400E}
+.f-m{background:#FFF8F8;border:1.5px dashed #E8A3A3!important}.f-m .fi{color:#DC2626}.f-m .lv{color:#B91C1C}
+.fw .f-v{background:#F5FBF7;border-color:#CDEBD8}.f-v .fi{color:#16A34A}.f-v .lv{color:#166534}
+.fc[open] .fb{animation:up .3s ease both}
+.tnote{font-size:13.5px;color:var(--mute);line-height:1.5;margin:0}
+.rsum{display:flex;gap:18px;align-items:center;padding:16px;border-radius:16px;background:#F7FAFF;border:1px solid #E6EEF9}
+.rsum b{font-size:18px}.rsum p{margin-top:4px;font-size:14.5px;color:var(--mute);line-height:1.5}
+.light.sm{width:56px;padding:8px;gap:6px;border-radius:12px;margin:0;flex:none}.light.sm i{width:30px;height:30px}
+.light i.onr{background:#EF4444;box-shadow:0 0 14px #EF4444}
+.fwfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.fwfoot .btn{min-height:50px;border-radius:12px;padding:0 22px;box-shadow:0 10px 22px rgba(29,78,216,.28)}
+@media(max-width:1300px){.istats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.rep2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.istats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}.is{min-width:0}.fb{padding-left:18px}.fc .cf{margin-left:0;width:100%;text-align:left}.docw .fn{display:none}}
 </style>
 </head>
 <body>
@@ -541,58 +603,105 @@ table.sr{display:block}
 
 <!-- 4. INFORME PRELIMINAR -->
 <section class="screen" id="s-informe">
-<div class="head"><div><h1>Informe preliminar</h1><p>Paso 3 de 5 · Contrato de servicios en la nube · Nubetek S.A. de C.V.</p></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill r">1 riesgo alto</span><span class="pill a">1 riesgo medio</span><span class="pill v">21 riesgo bajo</span><span class="pill r">1 cláusula faltante</span></div></div>
-<div class="legend" style="margin-bottom:12px"><span><i class="dot dr"></i>Riesgo alto</span><span><i class="dot da"></i>Riesgo medio</span><span><i class="dot dv"></i>Riesgo bajo</span><span class="pill b">Pendiente de revisión del abogado</span></div>
-<div class="rep">
-<article class="doc">
+<div class="ihead">
+<div class="it"><span class="iti"><svg><use href="#i-doc"/></svg></span><div><h1>Informe preliminar</h1><p>Paso 3 de 5 · Contrato de servicios en la nube · Nubetek S.A. de C.V.</p></div></div>
+<div class="istats">
+<div class="is r"><svg><use href="#i-warn2"/></svg><div><b>1</b>Riesgo alto</div></div>
+<div class="is a"><svg><use href="#i-warn2"/></svg><div><b>1</b>Riesgo medio</div></div>
+<div class="is v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>21</b>Riesgos bajos</div></div>
+<div class="is m"><svg><use href="#i-doc"/></svg><div><b>1</b>Cláusula faltante</div></div>
+</div>
+</div>
+
+<div class="rep2">
+<div class="card docw">
+<div class="ch"><span class="chi"><svg><use href="#i-doc"/></svg></span><h2>Contrato analizado</h2><span class="fn">Contrato_Nube_Nubetek_2026.pdf</span><span class="pg">Pág. 3 de 14</span></div>
+<article class="doc" id="docPaper">
 <h3>CONTRATO DE SERVICIOS DE SOFTWARE EN LA NUBE</h3><div class="sub">Texto enmascarado · página 3 de 14</div>
 <p><b>CUARTA. Confidencialidad.</b> <span class="cl hv">Las partes se obligan a mantener en reserva la información técnica y comercial que reciban, durante la vigencia del contrato y tres años después de su terminación.</span></p>
 <p><b>QUINTA. Vigencia.</b> El presente contrato tendrá una duración de doce meses contados a partir de la fecha de firma por <span class="tag">[REPRESENTANTE_1]</span>.</p>
 <p><b>SEXTA. Responsabilidad.</b> <span class="cl hr">El PROVEEDOR no será responsable por ningún daño directo o indirecto derivado del uso del software, cualquiera que sea su causa.</span></p>
 <p><b>SÉPTIMA. Alojamiento de datos.</b> <span class="cl ha">Los datos del CLIENTE podrán almacenarse en cualquier centro de datos del PROVEEDOR.</span></p>
 <p><b>OCTAVA. Pago.</b> El CLIENTE pagará mensualmente la cantidad pactada en el Anexo A a la cuenta <span class="tag">[CUENTA_1]</span>.</p>
-<div class="miss">⚠ Falta: cláusula de notificación de incidentes de seguridad</div>
+<div class="miss"><svg width="18" height="18"><use href="#i-warn2"/></svg>Falta: cláusula de notificación de incidentes de seguridad</div>
 </article>
-<div class="cards">
-<div class="fc r0"><div class="fch"><span class="pill" style="background:var(--red);color:#fff">RIESGO ALTO</span><span class="pill t">Limitación de responsabilidad</span><span class="conf">Confianza 92 %</span></div><div class="cbar"><i style="width:92%"></i></div>
-<dl><dt>Cláusula Sexta</dt><dd>«El PROVEEDOR no será responsable por ningún daño directo o indirecto…»</dd>
-<dt>Explicación</dt><dd>Exime al proveedor de toda responsabilidad, incluso por fallas graves, negligencia o fugas de datos. La empresa quedaría sin forma de reclamar.</dd>
+<div class="dbar">
+<button type="button" class="tb demo" aria-label="Página anterior" data-msg="Demo: aquí se mostraría la página 2.">‹</button><span>Pág. 3 de 14</span><button type="button" class="tb demo" aria-label="Página siguiente" data-msg="Demo: aquí se mostraría la página 4.">›</button>
+<span class="sp"></span>
+<button type="button" class="tb" id="zOut" aria-label="Alejar">−</button><button type="button" class="tb" id="zIn" aria-label="Acercar">+</button><button type="button" class="tb demo" aria-label="Pantalla completa" data-msg="Demo: el contrato se abriría a pantalla completa."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+</div>
+</div>
+
+<div class="card fw">
+<div class="tabs" role="tablist">
+<button type="button" class="tab2 on" data-tab="hz" role="tab">Hallazgos (4)</button>
+<button type="button" class="tab2" data-tab="cd" role="tab">Cláusulas detectadas</button>
+<button type="button" class="tab2" data-tab="rs" role="tab">Resumen</button>
+</div>
+
+<div class="tpane on" id="tp-hz">
+<details class="fc f-r" open>
+<summary><span class="fi"><svg><use href="#i-warn2"/></svg></span><b class="lv">Riesgo alto</b><span class="ct">Limitación de responsabilidad</span><span class="cf"><small>Confianza 92 %</small><i><em style="width:92%"></em></i></span><span class="cv" aria-hidden="true"></span></summary>
+<div class="fb">
+<h4>Cláusula Sexta</h4><p class="q">«El PROVEEDOR no será responsable por ningún daño directo o indirecto…»</p>
+<dl><dt>Explicación</dt><dd>Exime al proveedor de toda responsabilidad, incluso por fallas graves, negligencia o fugas de datos. La empresa quedaría sin forma de reclamar.</dd>
 <dt>Referencia</dt><dd>Código de Comercio (obligaciones mercantiles)</dd>
 <dt>Redacción sugerida</dt><dd class="sug">«La responsabilidad del PROVEEDOR se limitará al monto pagado por el CLIENTE en los doce meses anteriores al hecho. Esta limitación no aplicará en casos de dolo, negligencia grave o fuga de datos.»</dd></dl>
-<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div>
+</div></details>
 
-<div class="fc a0"><div class="fch"><span class="pill" style="background:var(--ambdot);color:var(--ink)">RIESGO MEDIO</span><span class="pill t">Datos personales y ubicación</span><span class="conf">Confianza 81 %</span></div><div class="cbar"><i style="width:81%"></i></div>
-<dl><dt>Cláusula Séptima</dt><dd>«Los datos del CLIENTE podrán almacenarse en cualquier centro de datos del PROVEEDOR.»</dd>
-<dt>Explicación</dt><dd>No dice en qué países se guardan los datos ni con qué medidas. Transferir datos personales fuera de El Salvador exige garantías.</dd>
+<details class="fc f-a">
+<summary><span class="fi"><svg><use href="#i-warn2"/></svg></span><b class="lv">Riesgo medio</b><span class="ct">Datos personales y ubicación</span><span class="cf"><small>Confianza 81 %</small><i><em style="width:81%"></em></i></span><span class="cv" aria-hidden="true"></span></summary>
+<div class="fb">
+<h4>Cláusula Séptima</h4><p class="q">«Los datos del CLIENTE podrán almacenarse en cualquier centro de datos del PROVEEDOR.»</p>
+<dl><dt>Explicación</dt><dd>No dice en qué países se guardan los datos ni con qué medidas. Transferir datos personales fuera de El Salvador exige garantías.</dd>
 <dt>Referencia</dt><dd>Ley para la Protección de Datos Personales</dd>
 <dt>Redacción sugerida</dt><dd class="sug">«Los datos se almacenarán únicamente en países autorizados por el CLIENTE, con cifrado en reposo y en tránsito, y con aviso previo de 30 días ante cualquier cambio de ubicación.»</dd></dl>
-<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div>
+</div></details>
 
-<div class="fc m0"><div class="fch"><span class="pill r">CLÁUSULA FALTANTE</span><span class="pill t">Seguridad de la información</span><span class="conf">Lista de verificación</span></div>
-<dl><dt>Alerta</dt><dd><b>El contrato no regula la notificación de incidentes de seguridad.</b></dd>
-<dt>Explicación</dt><dd>Si el proveedor sufre un ataque, no está obligado a avisarle ni en qué plazo.</dd>
+<details class="fc f-m">
+<summary><span class="fi"><svg><use href="#i-doc"/></svg></span><b class="lv">Cláusula faltante</b><span class="ct">Seguridad de la información</span><span class="cf"><small>Lista de verificación</small></span><span class="cv" aria-hidden="true"></span></summary>
+<div class="fb">
+<h4>Notificación de incidentes</h4><p class="q">El contrato no regula la notificación de incidentes de seguridad.</p>
+<dl><dt>Explicación</dt><dd>Si el proveedor sufre un ataque, no está obligado a avisarle ni en qué plazo.</dd>
 <dt>Referencia</dt><dd>Ley de Ciberseguridad y Seguridad de la Información</dd>
 <dt>Redacción sugerida</dt><dd class="sug">«El PROVEEDOR notificará al CLIENTE cualquier incidente de seguridad que afecte sus datos en un plazo máximo de 72 horas desde su detección.»</dd></dl>
-<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div>
+</div></details>
 
-<div class="fc v0"><div class="fch"><span class="pill" style="background:var(--grndot);color:#fff">RIESGO BAJO</span><span class="pill t">Confidencialidad</span><span class="conf">Confianza 95 %</span></div><div class="cbar"><i style="width:95%"></i></div>
-<dl><dt>Cláusula Cuarta</dt><dd>«Las partes se obligan a mantener en reserva la información técnica y comercial…»</dd>
-<dt>Explicación</dt><dd>Protege la información de ambas partes durante el contrato y tres años después. No requiere cambios.</dd></dl>
-<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div></div>
+<details class="fc f-v">
+<summary><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b class="lv">Riesgo bajo</b><span class="ct">Confidencialidad</span><span class="cf"><small>Confianza 95 %</small><i><em style="width:95%"></em></i></span><span class="cv" aria-hidden="true"></span></summary>
+<div class="fb">
+<h4>Cláusula Cuarta</h4><p class="q">«Las partes se obligan a mantener en reserva la información técnica y comercial…»</p>
+<dl><dt>Explicación</dt><dd>Protege la información de ambas partes durante el contrato y tres años después. No requiere cambios.</dd></dl>
+<div class="acts"><button class="btn p">Aceptar</button><button class="btn g">Corregir</button><button class="btn g">Descartar</button><button class="btn danger">No estoy de acuerdo</button></div>
+</div></details>
+</div>
 
-<div class="fc"><div class="fch"><span class="pill b">LISTA DE VERIFICACIÓN</span><span class="conf">Cláusulas mínimas esperadas</span></div>
+<div class="tpane" id="tp-cd">
+<p class="tnote">23 cláusulas detectadas y comparadas con la lista de verificación de cláusulas mínimas.</p>
 <ul class="chk">
 <li class="ok"><i>✓</i><div><b>Confidencialidad</b><small>Presente · riesgo bajo</small></div></li>
 <li class="no"><i>!</i><div><b>Limitación de responsabilidad</b><small>Presente · riesgo alto</small></div></li>
 <li class="pa"><i>!</i><div><b>Datos personales y ubicación</b><small>Presente · riesgo medio</small></div></li>
-<li class="ok"><i>✓</i><div><b>Propiedad intelectual · Terminación · SLA</b><small>Presentes · riesgo bajo</small></div></li>
+<li class="ok"><i>✓</i><div><b>Vigencia · Pago · Terminación</b><small>Presentes · riesgo bajo</small></div></li>
+<li class="ok"><i>✓</i><div><b>Propiedad intelectual · SLA</b><small>Presentes · riesgo bajo</small></div></li>
 <li class="no"><i>✕</i><div><b>Notificación de incidentes de seguridad</b><small>Faltante</small></div></li>
 </ul>
-<p style="font-size:13px;color:var(--mute);margin-top:12px">Revisión obligatoria del abogado: toda cláusula de riesgo alto, toda cláusula con confianza menor al 75 % y toda sugerencia que cite una norma legal.</p></div>
+</div>
 
-<a class="btn p big" href="#revision">Enviar a revisión del abogado</a>
-</div></div>
+<div class="tpane" id="tp-rs">
+<div class="rsum">
+<div class="light sm"><i class="onr"></i><i></i><i></i></div>
+<div><b>Riesgo general: alto</b><p>El contrato tiene una cláusula que exime al proveedor de toda responsabilidad, no garantiza dónde se guardan los datos y le falta la notificación de incidentes. Se sugieren 3 cambios.</p></div>
+</div>
+<p class="tnote">Revisión obligatoria del abogado: toda cláusula de riesgo alto, toda cláusula con confianza menor al 75 % y toda sugerencia que cite una norma legal. Este informe aún no es final.</p>
+</div>
+
+<div class="fwfoot"><span class="pill b">Pendiente de revisión del abogado</span><a class="btn p" href="#revision">Enviar a revisión del abogado <span aria-hidden="true">→</span></a></div>
+</div>
+</div>
 </section>
 
 <!-- 5. REVISIÓN -->
@@ -800,7 +909,7 @@ const go=()=>{
 let h=location.hash.slice(1);if(!valid.includes(h))h="panel";
 document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id=="s-"+h));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k.split(' ').includes(h)));
-const fi=F.indexOf(h);steps.hidden=fi<0;steps.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i==fi);a.classList.toggle('done',i<fi)});steps.querySelectorAll('.sep').forEach((s,i)=>s.classList.toggle('done',i<fi));
+const fi=F.indexOf(h);steps.hidden=fi<0;steps.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i==fi);a.classList.toggle('done',i<fi);a.querySelector('i').textContent=i<fi?'✓':i+1});steps.querySelectorAll('.sep').forEach((s,i)=>s.classList.toggle('done',i<fi));
 const u=users[h]||["María Rivas","Responsable de TI · Empresa Demo S.A. de C.V."];
 document.getElementById('whoName').textContent=u[0];document.getElementById('whoRole').textContent=u[1];
 const pn=u[0].replace(/^Lic\. /,'').split(' '),ii=(pn[0][0]+pn[pn.length-1][0]).toUpperCase();
@@ -813,6 +922,12 @@ const side=document.getElementById('side'),stog=document.getElementById('stog');
 const setSide=o=>{side.classList.toggle('open',o);stog.setAttribute('aria-expanded',o);stog.setAttribute('aria-label',o?'Ocultar nombres del menú':'Mostrar nombres del menú');try{localStorage.setItem('lx-side',o?'1':'0')}catch(e){}};
 let so=false;try{so=localStorage.getItem('lx-side')==='1'}catch(e){}
 setSide(so);stog.addEventListener('click',()=>setSide(!side.classList.contains('open')));
+// informe preliminar: pestañas, un hallazgo abierto a la vez y zoom del contrato
+document.querySelectorAll('.tab2').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab2').forEach(x=>x.classList.toggle('on',x==t));document.querySelectorAll('.tpane').forEach(p=>p.classList.toggle('on',p.id=='tp-'+t.dataset.tab));}));
+const fcs=document.querySelectorAll('#tp-hz .fc');fcs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)fcs.forEach(o=>{if(o!==d)o.open=false})}));
+let zf=15.5;const dp=document.getElementById('docPaper');
+document.getElementById('zIn').addEventListener('click',()=>{zf=Math.min(21,zf+1.5);dp.style.fontSize=zf+'px'});
+document.getElementById('zOut').addEventListener('click',()=>{zf=Math.max(12.5,zf-1.5);dp.style.fontSize=zf+'px'});
 // zona de arrastrar y soltar de la pantalla Subir (demo)
 const d2=document.getElementById('drop2');
 ['dragenter','dragover'].forEach(ev=>d2.addEventListener(ev,e=>{e.preventDefault();d2.classList.add('over')}));
