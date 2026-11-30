@@ -295,6 +295,32 @@ section.band::after{width:420px;height:420px;left:-140px;bottom:-200px;backgroun
 .prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#86AEFC,#4F84F5);box-shadow:0 0 8px rgba(79,132,245,.6)}
 .pct{left:50.9%;top:52.8%;width:6.1%;height:6.4%;border-radius:10px;background:#455E96;box-shadow:0 0 6px 4px #455E96;display:grid;place-items:center}
 .pct b{color:#fff;font-style:italic;font-weight:600;font-size:2.55cqw;letter-spacing:-.02em;line-height:1;text-shadow:0 1px 2px rgba(30,40,80,.25)}
+/* ===== normativa con artículos desplegables ===== */
+.laws2{display:flex;flex-direction:column;gap:14px}
+.norm>div:first-child{position:sticky;top:110px}
+@media(max-width:1000px){.norm>div:first-child{position:static}}
+.law{background:#fff;border:1px solid #E5EDF9;border-radius:18px;box-shadow:0 8px 20px rgba(37,99,235,.05);transition:box-shadow .25s,border-color .25s}
+.law[open]{border-color:#BFD3F6;box-shadow:0 16px 34px rgba(37,99,235,.12)}
+.law summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;border-radius:18px}
+.law summary::-webkit-details-marker{display:none}
+.law summary:hover{background:#F8FBFF}
+.law summary:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.lt{flex:1}.lt b{display:block;font-size:18px;font-weight:600;line-height:1.3}.lt small{display:block;color:#5B6B85;font-size:13.5px;margin-top:2px}
+.tg{font-style:normal;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#EEF2F7;color:#475569;white-space:nowrap}
+.tg.main{background:#DCE8FF;color:#1D4ED8}
+.yr{color:#5B6B85;font-size:16px;white-space:nowrap}
+.chev{flex:none;width:30px;height:30px;border-radius:50%;background:#F1F6FF;position:relative;transition:transform .3s,background .2s}
+.chev::before{content:"";position:absolute;left:50%;top:45%;width:8px;height:8px;border-right:2.5px solid #1D4ED8;border-bottom:2.5px solid #1D4ED8;transform:translate(-50%,-50%) rotate(45deg)}
+.law[open] .chev{transform:rotate(180deg);background:#DCE8FF}
+.why{margin:0 22px 4px;font-size:15px;color:var(--mute);line-height:1.5}
+.arts{list-style:none;margin:0;padding:6px 22px 20px;display:grid;gap:10px}
+.law[open] .arts,.law[open] .why{animation:up .45s ease both}
+.arts li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border-radius:12px;background:#F7FAFF;border:1px solid #EAF1FB}
+.an{display:inline-flex;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(150deg,#3B82F6,#1D4ED8);border-radius:8px;padding:5px 6px;text-align:center}
+.arts b{display:block;font-size:15.5px}.arts p{margin:3px 0 0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.law.na .an{background:#94A3B8}.law.na .lt b{color:#475569}
+@media(max-width:600px){.law summary{flex-wrap:wrap;padding:16px}.yr{display:none}.arts{padding:6px 14px 16px}.arts li{grid-template-columns:minmax(0,1fr);gap:6px}.an{justify-self:start}.why{margin-inline:16px}}
+@media(prefers-reduced-motion:reduce){.law[open] .arts,.law[open] .why{animation:none}.chev{transition:none}}
 </style>
 </head>
 <body>
@@ -425,11 +451,44 @@ section.band::after{width:420px;height:420px;left:-140px;bottom:-200px;backgroun
 </div></section>
 
 <section class="band" id="normativa"><div class="wrap norm">
-<div><h2>Alineado con la normativa salvadoreña</h2><p class="sub">Cada sugerencia cita la ley o la política interna en que se basa. El sistema se inscribe en el Registro Nacional de la Agencia Nacional de Inteligencia Artificial (ANIA).</p></div>
-<div class="laws">
-<div><b>Ley de Fomento a Inteligencia Artificial y Tecnologías</b><span>2025</span></div>
-<div><b>Ley para la Protección de Datos Personales</b><span>2024</span></div>
-<div><b>Ley de Ciberseguridad y Seguridad de la Información</b><span>2024</span></div>
+<div><h2>Alineado con la normativa salvadoreña</h2><p class="sub">Cada sugerencia cita la ley o la política interna en que se basa. El sistema se inscribe en el Registro Nacional de la Agencia Nacional de Inteligencia Artificial (ANIA).</p><p class="sub" style="font-size:16px;margin-top:14px">Toca cada ley para ver qué establecen sus artículos y cómo los cumple LexScan TI.</p></div>
+<div class="laws2">
+<details class="law" open>
+<summary><span class="lt"><b>Ley de Fomento a Inteligencia Artificial y Tecnologías</b><small>D.O. N.º 43, Tomo 446 · 3 de marzo de 2025</small></span><em class="tg main">Norma principal</em><span class="yr">2025</span><i class="chev" aria-hidden="true"></i></summary>
+<ul class="arts">
+<li><span class="an">Art. 3</span><div><b>Ámbito</b><p>Aplica a quien desarrolla y aplica IA en El Salvador. LexScan TI es un sistema de IA usado en el país.</p></div></li>
+<li><span class="an">Art. 5</span><div><b>Principios éticos</b><p>Equidad, transparencia, rendición de cuentas, consentimiento informado, minimización de datos, inclusión y no discriminación. Guían todo el plan de cumplimiento.</p></div></li>
+<li><span class="an">Art. 16</span><div><b>Registro</b><p>El proyecto se inscribe en el Registro Nacional de la ANIA, requisito para acceder a las salvaguardas del Art. 19.</p></div></li>
+<li><span class="an">Art. 17</span><div><b>Evaluación de riesgo</b><p>Es obligatoria porque el sistema maneja datos personales y confidenciales. LexScan TI se clasifica como <strong>riesgo medio</strong>.</p></div></li>
+<li><span class="an">Art. 18</span><div><b>Decisiones impulsadas por IA</b><p>Informar que el análisis es de IA, dar explicaciones comprensibles y un medio para impugnar ante una persona: aviso en cada pantalla, explicación por cláusula y botón «No estoy de acuerdo».</p></div></li>
+<li><span class="an">Art. 19</span><div><b>Salvaguardas</b><p>Protegen a quien tomó medidas razonables, como la exención por uso indebido de terceros. No cubren los errores propios del sistema.</p></div></li>
+<li><span class="an">Art. 20</span><div><b>Responsabilidad en el ciclo de vida</b><p>Se reparte entre el desarrollador, la empresa que lo implementa, el abogado revisor y el usuario, cada uno en su rol.</p></div></li>
+<li><span class="an">Art. 22</span><div><b>Datos personales</b><p>Los datos de las personas se enmascaran antes del análisis: la IA solo ve etiquetas como [REPRESENTANTE_1].</p></div></li>
+</ul>
+</details>
+<details class="law">
+<summary><span class="lt"><b>Ley para la Protección de Datos Personales</b><small>Decreto N.º 144 · D.O. N.º 219, Tomo 445 · 15 de noviembre de 2024</small></span><span class="yr">2024</span><i class="chev" aria-hidden="true"></i></summary>
+<p class="why">Aplica porque los contratos contienen datos de representantes y firmantes: nombres, DUI, NIT, direcciones, firmas y cuentas bancarias.</p>
+<ul class="arts">
+<li><span class="an">Principios</span><div><b>Tratamiento y minimización</b><p>Solo se usan los datos necesarios: se enmascaran antes del análisis y los contratos originales se eliminan 90 días después de cerrada la revisión.</p></div></li>
+<li><span class="an">Derechos</span><div><b>Derechos del titular</b><p>Canal para solicitar acceso, rectificación, eliminación u oposición al tratamiento de los datos.</p></div></li>
+<li><span class="an">Delegado</span><div><b>Delegado de protección de datos</b><p>Se nombra dentro del comité de IA y cumplimiento.</p></div></li>
+</ul>
+</details>
+<details class="law">
+<summary><span class="lt"><b>Ley de Ciberseguridad y Seguridad de la Información</b><small>Decreto N.º 143 · D.O. N.º 219, Tomo 445 · 15 de noviembre de 2024</small></span><span class="yr">2024</span><i class="chev" aria-hidden="true"></i></summary>
+<p class="why">Aplica porque el sistema maneja documentos confidenciales. La Agencia de Ciberseguridad del Estado (ACE) dicta los criterios de seguridad.</p>
+<ul class="arts">
+<li><span class="an">Seguridad</span><div><b>Medidas de seguridad</b><p>Cifrado de documentos, acceso por roles, doble factor de autenticación y pruebas de penetración anuales.</p></div></li>
+<li><span class="an">Incidentes</span><div><b>Gestión de incidentes</b><p>Aviso a los clientes afectados en un máximo de 72 horas y, si hay datos personales comprometidos, a los titulares, a la ACE y a la ANIA.</p></div></li>
+</ul>
+</details>
+<details class="law na">
+<summary><span class="lt"><b>Ley de Tecnologías Robóticas</b><small>Decreto N.º 340</small></span><em class="tg">No aplica</em><i class="chev" aria-hidden="true"></i></summary>
+<ul class="arts">
+<li><span class="an">Art. 3 y 4</span><div><b>Ámbito (Art. 3 lit. b y Art. 4)</b><p>Cubre mecanismos físicos que se mueven o manipulan objetos. LexScan TI es solo software, por eso no le aplica.</p></div></li>
+</ul>
+</details>
 </div>
 </div></section>
 
@@ -489,7 +548,7 @@ go(0);flow.classList.add('paused');
 if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){if(!flow.matches(':hover'))flow.classList.toggle('paused',!e.isIntersecting)})},{threshold:.35}).observe(flow);}else flow.classList.remove('paused');
 // aparición suave de secciones al hacer scroll
 if(!reduce&&'IntersectionObserver' in window){
-var els=document.querySelectorAll('section.band h2,section.band .sub,.users>div,.scope,.laws>div,.cta');
+var els=document.querySelectorAll('section.band h2,section.band .sub,.users>div,.scope,.laws2>details,.cta');
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 els.forEach(function(el){var p=el.parentNode,idx=Array.prototype.indexOf.call(p.children,el);el.classList.add('rv');el.style.setProperty('--d',(Math.min(idx,5)*0.09)+'s');io.observe(el)});}
 })();
