@@ -649,9 +649,12 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 .pchip svg{width:16px;height:16px}
 @keyframes pbg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes pshine{0%{left:-200px}55%,100%{left:110%}}
-.side{height:calc(100vh - 84px)}
-@media(max-width:700px){.pchips{margin-left:0}.pbadge{font-size:14px}}
+@media(min-width:861px){.side{height:calc(100vh - 84px)}}
+@media(max-width:700px){.proto{min-height:0;padding:8px 12px;gap:8px}.pchips{display:none}.pbadge{font-size:13px}.proto a.home{padding:6px 12px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.proto,.proto::after,.pdot::after{animation:none}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)!important}.side{position:sticky!important;top:0;z-index:15}.main{min-width:0}.top{padding:10px 14px;gap:8px}.top .pill{display:none}.content{padding:16px 14px 28px}}
+@media(max-width:600px){.top .search{display:flex!important;flex:1;min-width:0}.top .search span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ihead,.phead{margin-bottom:16px}h1{font-size:26px}.istats,.facts{width:100%}.facts .btn{flex:1}.kp{padding:14px}.kp b{font-size:26px}.ki{width:46px;height:46px}}
+@media(max-width:600px){.kpis,.bkpis,.pkpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.kp,.pk{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}.kp .delta{top:10px;right:10px}.pnext{grid-column:1/-1}.stack tbody td{padding:5px 0!important}.stack tbody tr{padding:12px 0!important}.stack td.kbc,.stack td:last-child:empty{display:none}.flow{padding:14px 10px}.fsteps{gap:2px}}
 </style>
 </head>
 <body>
