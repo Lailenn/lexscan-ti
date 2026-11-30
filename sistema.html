@@ -441,6 +441,49 @@ table.sr{display:block}
 @media(max-width:1300px){.istats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){.rep2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.istats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}.is{min-width:0}.fb{padding-left:18px}.fc .cf{margin-left:0;width:100%;text-align:left}.docw .fn{display:none}}
+/* ===== informe final ===== */
+.facts{display:flex;gap:10px;flex-wrap:wrap}
+.facts .btn{min-height:48px;border-radius:12px;padding:0 18px}
+.facts .btn.p{box-shadow:0 10px 22px rgba(29,78,216,.28)}
+.fin2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:20px;align-items:stretch}
+.fin2>.card{border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(37,99,235,.06)}
+.sem{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sem h2{align-self:flex-start}
+.gauge{position:relative;width:200px;height:200px;margin:16px 0 10px}
+.gauge>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .gt{fill:none;stroke:#EEF2F7;stroke-width:16}
+.gauge .ga{fill:none;stroke:#E3AE2C;stroke-width:16;stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+.screen.on .gauge .ga{stroke-dashoffset:231}
+.gc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.gc svg{width:44px;height:44px;color:#D99A12}
+.gc b{font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.gtxt{color:var(--mute);font-size:14.5px;line-height:1.5;max-width:30ch}
+.cnt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:18px}
+.cnt3 div{position:relative;border-radius:14px;padding:14px 8px 12px;font-size:13.5px;color:#334155}
+.cnt3 b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}
+.cnt3 i{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.c-v{background:#EEF8F2}.c-v i{background:#D3EFDD;color:#15803D}
+.c-b{background:#EEF3FF}.c-b i{background:#D9E5FF;color:#1D4ED8}
+.c-t{background:#F3F5F9}.c-t i{color:#475569}
+.crev h2{margin-bottom:12px}
+.ftab thead th{background:#F5F8FD;border:0;padding:12px 14px}
+.ftab thead th:first-child{border-radius:10px 0 0 10px}.ftab thead th:last-child{border-radius:0 10px 10px 0}
+.ftab td{vertical-align:middle;padding:14px;font-size:14.5px}
+.rp,.dp{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.rp i{width:8px;height:8px;border-radius:50%}
+.rp.r{background:#FDECEC;color:#B91C1C}.rp.r i{background:#DC2626}
+.rp.a{background:#FFF4DB;color:#92400E}.rp.a i{background:#D99A12}
+.rp.m{background:#F1F4F9;color:#334155}.rp.m i{background:#64748B}
+.rp.g{background:#EAF7EF;color:#166534}.rp.g i{background:#16A34A}
+.dp.v{background:#E6F5EC;color:#15803D}.dp.b{background:#E6EEFF;color:#1D4ED8}.dp.t{background:#EEF2F7;color:#334155}
+.gochev{width:34px;height:34px;border-radius:10px;border:1px solid #DCE6F5;display:grid;place-items:center;text-decoration:none;color:#1D4ED8;font-size:20px;font-weight:600}
+.gochev:hover{background:#EEF4FF}
+.stamp2{display:flex;align-items:center;gap:18px;margin-top:18px;padding:18px 20px;border-radius:16px;background:#EFF9F3;border:1px solid #CDEBD8}
+.stamp2>svg{flex:none;width:44px;height:44px;color:#16A34A;padding-right:18px;box-sizing:content-box;border-right:1px solid #BFE3CC}
+.stamp2 b{display:block;font-size:16px}.stamp2 span{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+@media(max-width:1100px){.fin2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stamp2{flex-direction:column;align-items:flex-start}.stamp2>svg{border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){.gauge .ga{transition:none}}
 </style>
 </head>
 <body>
@@ -731,25 +774,42 @@ table.sr{display:block}
 
 <!-- 6. FINAL -->
 <section class="screen" id="s-final">
-<div class="head"><div><h1>Informe final aprobado</h1><p>Contrato de servicios en la nube · Nubetek S.A. de C.V. · Ref. LX-2026-0147</p></div>
-<button class="btn p demo" data-msg="Descarga simulada: en el sistema real se generaría el PDF firmado.">Descargar PDF</button></div>
-<div class="fin">
-<div class="card" style="text-align:center"><h2>Semáforo general</h2>
-<div class="light"><i></i><i class="ona"></i><i></i></div>
-<b style="font-size:18px;color:var(--amb)">Riesgo medio hasta que el proveedor acepte los cambios</b>
-<p style="font-size:14px;color:var(--mute);margin-top:6px">La abogada recomienda firmar solo si el proveedor acepta las 3 modificaciones.</p>
-<div class="counts"><div class="v"><b>2</b>Corregidas</div><div class="b"><b>1</b>Aceptada</div><div class="t"><b>21</b>Sin cambios</div></div>
+<div class="ihead">
+<div class="it"><span class="iti"><svg><use href="#i-doc"/></svg></span><div><h1>Informe final aprobado</h1><p>Contrato de servicios en la nube · Nubetek S.A. de C.V. · Ref. LX-2026-0147</p></div></div>
+<div class="facts">
+<a class="btn g" href="#bitacora"><svg width="18" height="18"><use href="#i-log"/></svg>Ver bitácora</a>
+<button type="button" class="btn g demo" data-msg="Compartir (demo): se generaría un enlace de solo lectura para el equipo."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button>
+<button type="button" class="btn p demo" data-msg="Descarga simulada: en el sistema real se generaría el PDF con la firma digital del abogado."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar PDF</button>
 </div>
-<div class="card"><h2>Cláusulas revisadas</h2>
-<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>Cláusula</th><th>Riesgo IA</th><th>Decisión</th><th>Resultado</th></tr></thead><tbody>
-<tr><td data-l="Cláusula">Sexta · Responsabilidad</td><td data-l="Riesgo IA"><span class="pill r">Alto</span></td><td data-l="Decisión"><span class="pill v">Corregida</span></td><td data-l="Resultado">Límite de 12 meses; excluye dolo, negligencia, confidencialidad y fugas</td></tr>
-<tr><td data-l="Cláusula">Séptima · Datos</td><td data-l="Riesgo IA"><span class="pill a">Medio</span></td><td data-l="Decisión"><span class="pill b">Aceptada</span></td><td data-l="Resultado">Países autorizados, cifrado y aviso de 30 días</td></tr>
-<tr><td data-l="Cláusula">Nueva · Incidentes</td><td data-l="Riesgo IA"><span class="pill r">Faltante</span></td><td data-l="Decisión"><span class="pill v">Corregida</span></td><td data-l="Resultado">Notificación en 48 horas</td></tr>
-<tr><td data-l="Cláusula">Cuarta · Confidencialidad</td><td data-l="Riesgo IA"><span class="pill v">Bajo</span></td><td data-l="Decisión"><span class="pill t">Sin cambios</span></td><td data-l="Resultado">Se mantiene</td></tr>
+</div>
+
+<div class="fin2">
+<div class="card sem">
+<h2>Semáforo general</h2>
+<div class="gauge">
+<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" class="gt"/><circle cx="110" cy="110" r="92" class="ga"/></svg>
+<div class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><b>Riesgo<br>medio</b></div>
+</div>
+<p class="gtxt">Riesgo medio hasta que el proveedor acepte los cambios. La abogada recomienda firmar solo si acepta las 3 modificaciones.</p>
+<div class="cnt3">
+<div class="c-v"><b>2</b>Corregidas<i>✓</i></div>
+<div class="c-b"><b>1</b>Aceptada<i>✓</i></div>
+<div class="c-t"><b>21</b>Sin cambios<i><svg width="14" height="14"><use href="#i-doc"/></svg></i></div>
+</div>
+</div>
+
+<div class="card crev">
+<h2>Cláusulas revisadas</h2>
+<div class="scroll"><table class="stack ftab"><thead><tr><th>Cláusula</th><th>Riesgo IA</th><th>Decisión</th><th>Resultado</th><th><span class="sr">Ver</span></th></tr></thead><tbody>
+<tr><td data-l="Cláusula">Sexta · Responsabilidad</td><td data-l="Riesgo IA"><span class="rp r"><i></i>Alto</span></td><td data-l="Decisión"><span class="dp v">✓ Corregida</span></td><td data-l="Resultado">Límite de 12 meses; excluye dolo, negligencia, confidencialidad y fugas</td><td><a class="gochev" href="#revision" aria-label="Ver revisión de la cláusula Sexta">›</a></td></tr>
+<tr><td data-l="Cláusula">Séptima · Datos</td><td data-l="Riesgo IA"><span class="rp a"><i></i>Medio</span></td><td data-l="Decisión"><span class="dp b">✓ Aceptada</span></td><td data-l="Resultado">Países autorizados, cifrado y aviso de 30 días</td><td><a class="gochev" href="#revision" aria-label="Ver revisión de la cláusula Séptima">›</a></td></tr>
+<tr><td data-l="Cláusula">Nueva · Incidentes</td><td data-l="Riesgo IA"><span class="rp m"><i></i>Faltante</span></td><td data-l="Decisión"><span class="dp v">✓ Corregida</span></td><td data-l="Resultado">Notificación en 48 horas</td><td><a class="gochev" href="#revision" aria-label="Ver revisión de la cláusula de incidentes">›</a></td></tr>
+<tr><td data-l="Cláusula">Cuarta · Confidencialidad</td><td data-l="Riesgo IA"><span class="rp g"><i></i>Bajo</span></td><td data-l="Decisión"><span class="dp t">— Sin cambios</span></td><td data-l="Resultado">Se mantiene</td><td><a class="gochev" href="#informe" aria-label="Ver la cláusula Cuarta en el informe">›</a></td></tr>
 </tbody></table></div>
-<div class="stamp"><svg><use href="#i-ok"/></svg><div>Revisado y aprobado por: Lic. Ana Lucía Romero, 27 de noviembre de 2026<small style="display:block;font-weight:400;color:var(--mute)">Firma digital verificada · Modelo v2.3 · Base legal al 15/11/2026</small></div></div>
-<p style="font-size:13px;color:var(--mute);margin-top:10px">El informe final solo se puede descargar con la firma digital del abogado. Cada decisión quedó registrada en la bitácora.</p>
-</div></div>
+<div class="stamp2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><div><b>Revisado y aprobado por: Lic. Ana Lucía Romero, 27 de noviembre de 2026</b><span>Firma digital verificada · Modelo v2.3 · Base legal al 15/11/2026</span></div></div>
+<p class="tnote" style="margin-top:12px">El informe final solo se puede descargar con la firma digital del abogado. Cada decisión quedó registrada en la bitácora.</p>
+</div>
+</div>
 </section>
 
 <!-- MIS CONTRATOS -->
