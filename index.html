@@ -304,7 +304,8 @@ section.band::after{width:420px;height:420px;left:-140px;bottom:-200px;backgroun
 .law summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;border-radius:18px}
 .law summary::-webkit-details-marker{display:none}
 .law summary:hover{background:#F8FBFF}
-.law summary:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.law summary:focus{outline:none}
+body.kbd .law summary:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 .lt{flex:1}.lt b{display:block;font-size:18px;font-weight:600;line-height:1.3}.lt small{display:block;color:#5B6B85;font-size:13.5px;margin-top:2px}
 .tg{font-style:normal;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#EEF2F7;color:#475569;white-space:nowrap}
 .tg.main{background:#DCE8FF;color:#1D4ED8}
@@ -453,7 +454,7 @@ section.band::after{width:420px;height:420px;left:-140px;bottom:-200px;backgroun
 <section class="band" id="normativa"><div class="wrap norm">
 <div><h2>Alineado con la normativa salvadoreña</h2><p class="sub">Cada sugerencia cita la ley o la política interna en que se basa. El sistema se inscribe en el Registro Nacional de la Agencia Nacional de Inteligencia Artificial (ANIA).</p><p class="sub" style="font-size:16px;margin-top:14px">Toca cada ley para ver qué establecen sus artículos y cómo los cumple LexScan TI.</p></div>
 <div class="laws2">
-<details class="law" open>
+<details class="law">
 <summary><span class="lt"><b>Ley de Fomento a Inteligencia Artificial y Tecnologías</b><small>D.O. N.º 43, Tomo 446 · 3 de marzo de 2025</small></span><em class="tg main">Norma principal</em><span class="yr">2025</span><i class="chev" aria-hidden="true"></i></summary>
 <ul class="arts">
 <li><span class="an">Art. 3</span><div><b>Ámbito</b><p>Aplica a quien desarrolla y aplica IA en El Salvador. LexScan TI es un sistema de IA usado en el país.</p></div></li>
@@ -595,6 +596,11 @@ function step(t){if(t0===null)t0=t;var e=t-t0;if(e>dur+hold){t0=t;e=0}
 var p=Math.min(1,e/dur);p=1-Math.pow(1-p,1.6);var v=Math.round(p*100);
 f.style.width=v+'%';n.textContent=v+'%';requestAnimationFrame(step);}
 requestAnimationFrame(step);})();
+</script>
+<script>
+// normativa: solo se abre la ley que se toca (las demás se cierran)
+document.querySelectorAll(".law").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)document.querySelectorAll(".law").forEach(function(o){if(o!==d)o.open=false})})});
+addEventListener("keydown",function(e){if(e.key=="Tab")document.body.classList.add("kbd")});addEventListener("mousedown",function(){document.body.classList.remove("kbd")});
 </script>
 </body>
 </html>
