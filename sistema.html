@@ -506,6 +506,35 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 @media(max-width:900px){.fs small,.fs .who{display:none}.fsteps li+li::before{right:calc(50% + 30px);left:calc(-50% + 30px);top:24px}.fci{width:48px;height:48px}.fci svg{width:22px;height:22px}}
 @media(max-width:600px){.flow{padding:14px}.fs b{font-size:12.5px}.fbar{max-width:none;margin-left:0}}
 @media(prefers-reduced-motion:reduce){li.on .fci::after,li.on .here{animation:none}}
+/* ===== revisiones pendientes ===== */
+.pkpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,1fr);gap:16px;margin-bottom:18px}
+.pk{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.05);font-size:14.5px;color:#334155}
+.pk b{display:block;font-size:30px;line-height:1.05;color:var(--ink)}
+.pki{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.pki svg{width:26px;height:26px}
+.pki.b{background:#EAF1FF;color:#1D4ED8}.pki.r{background:#FDECEC;color:#DC2626}.pki.a{background:#FFF4DB;color:#D97706}
+.pnext{min-height:auto;border-radius:16px;font-size:18px;gap:12px;box-shadow:0 12px 24px rgba(29,78,216,.3)}
+.pnext span{transition:transform .2s}.pnext:hover span{transform:translateX(4px)}
+.plist2{border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(37,99,235,.06)}
+.pfil{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sel2{position:relative;display:flex;align-items:center;gap:6px;margin:0;border:1px solid #DCE6F5;border-radius:999px;padding:0 14px;background:#fff;color:#334155;font-weight:400}
+.sel2:focus-within{border-color:#1D4ED8;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.sel2 select{border:0;outline:none;background:transparent;font:500 14px Outfit,sans-serif;color:var(--ink);padding:9px 0;cursor:pointer}
+.ptab thead th{background:#F5F8FD;border:0;padding:12px 14px}
+.ptab thead th:first-child{border-radius:10px 0 0 10px;padding-left:58px}.ptab thead th:last-child{border-radius:0 10px 10px 0}
+.ptab td{vertical-align:middle;padding:14px;font-size:14.5px}
+.ptab tbody tr{transition:background .15s}.ptab tbody tr:hover{background:#F7FAFF}
+.ptab .cn2{display:flex;align-items:center;gap:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.ptab .cn2 span{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#F1F5FC;color:#334155}
+.ptab .cn2 svg{width:19px;height:19px}
+.ptab .dt{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ptab .dt svg{width:18px;height:18px;color:#334155}
+.ptab .stp{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#E6EEFF;color:#1D4ED8;white-space:nowrap}
+.ptab .acc{display:flex;align-items:center;gap:6px}
+.revb{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1.5px solid #BBD0F5;color:#1D4ED8;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}
+.revb:hover{background:#EEF4FF}
+@media(max-width:1200px){.pkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pnext{min-height:60px}}
+@media(max-width:600px){.pkpis{grid-template-columns:minmax(0,1fr)}.pfil{margin-left:0;width:100%}.ptab thead th:first-child{padding-left:14px}}
 </style>
 </head>
 <body>
@@ -842,8 +871,24 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 
 <!-- PENDIENTES -->
 <section class="screen" id="s-pendientes">
-<div class="head"><div><h1>Revisiones pendientes</h1><p>Informes preliminares que esperan la decisión de un abogado. Ningún informe sale como final sin su aprobación.</p></div></div>
-<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Tipo</th><th>Riesgo</th><th>Acción</th></tr></thead><tbody id="pend"></tbody></table></div></div>
+<div class="it" style="margin-bottom:22px"><span class="iti"><svg><use href="#i-rev"/></svg></span><div><h1>Revisiones pendientes</h1><p>Informes preliminares que esperan la decisión de un abogado. Ningún informe sale como final sin su aprobación.</p></div></div>
+<div class="pkpis">
+<div class="pk"><span class="pki b"><svg><use href="#i-doc"/></svg></span><div><b>3</b>Contratos por revisar</div></div>
+<div class="pk"><span class="pki r"><svg><use href="#i-warn2"/></svg></span><div><b>1</b>Riesgo alto</div></div>
+<div class="pk"><span class="pki a"><svg><use href="#i-warn2"/></svg></span><div><b>2</b>Riesgo medio</div></div>
+<a class="btn p pnext" href="#informe" title="Abre primero el contrato con riesgo más alto">Revisar siguiente <span aria-hidden="true">→</span></a>
+</div>
+<div class="card plist2">
+<div class="ch"><span class="chi"><svg><use href="#i-doc"/></svg></span><h2>Contratos pendientes (<span id="pCount">3</span>)</h2>
+<div class="pfil">
+<label class="sel2"><span class="sr">Tipo</span><select id="fTipo"><option value="">Todos los tipos</option><option>Desarrollo a la medida</option><option>SLA</option><option>Servicios en la nube</option><option>Licencia de software</option><option>NDA</option></select></label>
+<label class="sel2"><span class="sr">Riesgo</span><select id="fRiesgo"><option value="">Todos los riesgos</option><option value="r">Alto</option><option value="a">Medio</option><option value="v">Bajo</option></select></label>
+<label class="sel2"><span class="sr">Orden</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg><select id="fOrden"><option value="rec">Más recientes</option><option value="ant">Más antiguos</option><option value="rie">Mayor riesgo</option></select></label>
+</div></div>
+<div class="scroll"><table class="stack ptab"><thead><tr><th>Contrato</th><th>Tipo</th><th>Riesgo detectado</th><th>Fecha de análisis</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="pend"></tbody></table></div>
+<p class="empty" id="pempty" hidden>No hay contratos pendientes con esos filtros.</p>
+<p class="note">Revisión obligatoria: toda cláusula de riesgo alto, toda cláusula con confianza menor al 75 % y toda sugerencia que cite una norma legal.</p>
+</div>
 </section>
 
 <!-- 7. BITÁCORA -->
@@ -925,7 +970,17 @@ const C=[
 const L={r:["dr","Alto"],a:["da","Medio"],v:["dv","Bajo"]};
 const row=(c,act)=>`<tr><td data-l="Contrato"><a href="#${c[4]}" style="font-weight:600;text-decoration:none">${c[0]}</a></td><td data-l="Tipo">${c[1]}</td><td data-l="Riesgo"><span class="nw" style="display:inline-flex;gap:6px;align-items:center"><i class="dot ${L[c[2]][0]}"></i>${L[c[2]][1]}</span></td><td data-l="${act?'Acción':'Estado'}">${act?`<a class="btn g sm" href="#informe">Revisar</a>`:`<span class="pill ${c[3]=='Aprobado'?'v':'a'}">${c[3]}</span>`}</td></tr>`;
 document.getElementById('all').innerHTML=C.map(c=>row(c)).join('');
-document.getElementById('pend').innerHTML=C.filter(c=>c[3]=='Pendiente').map(c=>row(c,1)).join('');
+// ---- Revisiones pendientes: filtros por tipo y riesgo, orden y menú ----
+const PD={"CodeSur – App de ventas":["26 nov 2026",26],"RedPlus – Soporte técnico 24/7":["25 nov 2026",25],"DataVault – Respaldo en la nube":["20 nov 2026",20]};
+const RK={r:3,a:2,v:1},RP={r:"r",a:"a",v:"g"};
+const fT=document.getElementById('fTipo'),fR=document.getElementById('fRiesgo'),fO=document.getElementById('fOrden'),pb=document.getElementById('pend');
+const drawPend=()=>{let rows=C.filter(c=>c[3]=='Pendiente'&&(!fT.value||c[1]==fT.value)&&(!fR.value||c[2]==fR.value));
+rows.sort((a,b)=>fO.value=='rie'?RK[b[2]]-RK[a[2]]:fO.value=='ant'?PD[a[0]][1]-PD[b[0]][1]:PD[b[0]][1]-PD[a[0]][1]);
+pb.innerHTML=rows.map(c=>`<tr><td data-l="Contrato"><a class="cn2" href="#informe"><span><svg><use href="#i-doc"/></svg></span>${c[0]}</a></td><td data-l="Tipo">${c[1]}</td><td data-l="Riesgo"><span class="rp ${RP[c[2]]}"><i></i>${L[c[2]][1]}</span></td><td data-l="Fecha de análisis"><span class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${PD[c[0]][0]}</span></td><td data-l="Estado"><span class="stp">Pendiente</span></td><td data-l="Acción"><div class="acc"><a class="revb" href="#informe">Revisar <span aria-hidden="true">→</span></a><div class="kb"><button type="button" aria-label="Más acciones" aria-haspopup="true">⋮</button><div class="menu" hidden><a href="#informe">Abrir informe preliminar</a><a href="#bitacora">Ver en la bitácora</a></div></div></div></td></tr>`).join('');
+document.getElementById('pCount').textContent=rows.length;document.getElementById('pempty').hidden=rows.length>0;};
+[fT,fR,fO].forEach(s=>s.addEventListener('change',drawPend));
+pb.addEventListener('click',e=>{const kb=e.target.closest('.kb');if(kb&&e.target.closest('button')){const m=kb.querySelector('.menu'),open=m.hidden;document.querySelectorAll('.kb .menu').forEach(x=>x.hidden=true);m.hidden=!open;}});
+drawPend();
 // ---- Panel: contratos recientes (filtro, fila clicable y menú de acciones) ----
 const D=["27 nov 2026","26 nov 2026","25 nov 2026","25 nov 2026","22 nov 2026","20 nov 2026"];
 const rq=document.getElementById('rq'),rb=document.getElementById('recent'),re=document.getElementById('rempty');
