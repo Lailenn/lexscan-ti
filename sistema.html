@@ -187,64 +187,92 @@ table{font-size:13px}th,td{padding:8px 4px}
 .steps a i{font-style:normal;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.25);display:inline-grid;place-items:center;font-size:11px}
 .steps a.on i{background:var(--p);color:#fff}
 .steps a.done{background:rgba(255,255,255,.32)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kp{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.kp::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k)}
-.kp:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.07)}
-.ki,.mi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 11%,#fff)}
-.ki svg,.mi svg{width:22px;height:22px}
-.kp small{display:block;color:var(--mute);font-size:13px;font-weight:500}
-.kp b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.kp em{display:block;font-style:normal;font-size:12.5px;color:var(--mute)}
-.kp em.up{color:#15803D;font-weight:600}
-.pgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
-.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.rhead p{color:var(--mute);font-size:13px;margin-top:4px}
+/* barra superior */
+.top .search{display:flex;align-items:center;gap:10px;border-radius:999px;padding:9px 14px 9px 16px;background:#F4F8FE;border:1px solid var(--line);color:var(--mute)}
+.top .search span{flex:1}
+.top .search kbd{font:600 12px Outfit,sans-serif;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--ink)}
+.ibtn{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#F4F8FE;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.ibtn i{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#2563EB;border:2px solid #fff}
+.av{display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink)}
+.av span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#3B82F6,#1D4ED8);color:#fff;font-weight:700;font-size:14px}
+/* panel */
+.phead{margin-bottom:20px}.phead p{color:var(--mute);margin-top:6px;font-size:16px}.phead b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kp{position:relative;display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(37,99,235,.06);transition:transform .2s,box-shadow .2s}
+.kp:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,99,235,.12)}
+.ki{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#1D4ED8;background:#EAF1FF}
+.ki svg{width:26px;height:26px}
+.kp b{display:block;font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.kp small{display:block;color:var(--mute);font-size:14.5px;margin-top:2px}
+.kp .delta{position:absolute;right:16px;top:14px;font-style:normal;font-size:12.5px;font-weight:600;color:#1D4ED8;background:#EAF1FF;border-radius:999px;padding:2px 8px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.pgrid>.card,.bgrid>.card{border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(37,99,235,.05)}
+.ch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ch h2{font-size:19px}
+.ch .lnk,.ch .ysel{margin-left:auto}
+.chi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#F1F6FF;color:#1E3A8A}
+.chi svg{width:20px;height:20px}
+.cs{color:var(--mute);font-size:12.5px;margin-top:3px}
 .lnk{color:var(--p);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}.lnk:hover{text-decoration:underline}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
-.sbox{flex:1 1 220px;display:flex;align-items:center;gap:8px;margin:0;border:1px solid #CCD9EC;border-radius:10px;padding:0 12px;background:#fff;color:var(--mute);font-weight:400}
+.sbox{display:flex;align-items:center;gap:6px;margin:0 0 0 auto;border:1px solid #D5E2F5;border-radius:999px;padding:0 12px;background:#fff;color:var(--mute);font-weight:400;width:180px}
 .sbox:focus-within{border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-.sbox input[type=text]{border:0;padding:9px 0;font-size:15px;outline:none;background:transparent}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid #CCD9EC;background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Outfit,sans-serif;color:var(--ink);cursor:pointer}
-.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.sbox input[type=text]{border:0;padding:7px 0;font-size:14px;outline:none;background:transparent}
+.sbox+.lnk{margin-left:8px}
+.rtable thead th{background:#F5F8FD;border:0;padding:11px 10px}
+.rtable thead th:first-child{border-radius:10px 0 0 10px;padding-left:44px}.rtable thead th:last-child{border-radius:0 10px 10px 0}
 .rtable tbody tr{cursor:pointer;transition:background .15s}
-.rtable tbody tr:hover{background:#F5F9FF}
-.rtable td{vertical-align:middle}
-.rtable .cn{font-weight:600;color:var(--ink);text-decoration:none}
-.rtable .go{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--p);text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px;border:1px solid #C9DBF5;background:#fff}
-.rtable tr:hover .go{background:var(--pl)}
+.rtable tbody tr:hover{background:#F7FAFF}
+.rtable td{vertical-align:middle;padding:13px 10px}
+.rtable .cn{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);text-decoration:none}
+.rtable .cn svg{width:20px;height:20px;flex:none;color:#334155}
+.rtable .st{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.rtable .st.ap{background:#DCE8FF;color:#1D4ED8}.rtable .st.pe{background:#EEF2F7;color:#334155}
+.kb{position:relative}
+.kb>button{width:32px;height:32px;border-radius:8px;border:0;background:none;cursor:pointer;color:#334155;font-size:20px;line-height:1}
+.kb>button:hover{background:#EAF1FF}
+.menu{position:absolute;right:0;top:34px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(15,23,42,.14);padding:6px;min-width:170px}
+.menu a{display:block;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.menu a:hover{background:#F1F6FF}
 .empty{color:var(--mute);font-size:14px;padding:14px 4px}
-.pside{display:grid;gap:16px}
-.dz{display:flex;gap:14px;align-items:center;padding:16px;border:2px dashed #A9C4EE;border-radius:14px;background:linear-gradient(135deg,#F8FBFF,#EEF5FF);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
-.dz:hover,.dz.over{border-color:var(--p);background:#E6F0FF;transform:translateY(-2px)}
-.dzi{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--p);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.3)}
-.dzi svg{width:26px;height:26px}
-.dz b{display:block;font-size:16px}.dz div>span{display:block;color:var(--mute);font-size:13px}
-.dz small{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--p2);background:#fff;border:1px solid #C9DBF5;border-radius:999px;padding:2px 10px}
-.tl{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}
-.tl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.4}
-.tl .td{width:10px;height:10px;border-radius:50%;margin-top:5px;box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 18%,#fff);background:var(--k)}
-.tl small{display:block;color:var(--mute);font-size:12px}
-.activity{margin-top:16px}
-.agrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:10px;align-items:center}
-.chart{position:relative;height:230px}
+.note{color:var(--mute);font-size:12.5px;margin-top:10px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.upc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.upc .blob{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(147,197,253,.55),rgba(147,197,253,0))}
+.dz{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:22px 16px;border:2px dashed #C7D8F3;border-radius:16px;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
+.dz:hover,.dz.over{border-color:var(--p);background:#F3F8FF}
+.dz .cloud{width:58px;height:58px;color:#1D4ED8;animation:cl 3s ease-in-out infinite}
+.dz b{font-size:20px;letter-spacing:-.02em}
+.dz span{color:var(--mute);font-size:14px;max-width:34ch}
+.dz small{font-size:12px;font-weight:600;color:#1E40AF;background:#EAF1FF;border-radius:999px;padding:3px 10px;margin-top:4px}
+.btn.wide{width:100%;min-height:52px;font-size:17px;border-radius:14px;box-shadow:0 10px 22px rgba(37,99,235,.28)}
+@keyframes cl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ysel{font:600 14px Outfit,sans-serif;border:1px solid #D5E2F5;border-radius:10px;padding:7px 10px;background:#fff;color:var(--ink)}
+.chart{position:relative;height:270px}
 .chart svg{display:block;width:100%;height:100%;overflow:visible}
-.chart .gl{stroke:#E8EEF8;stroke-width:1}
+.chart .gl{stroke:#EDF2FA;stroke-width:1}
 .chart .ax{font:12px Outfit,sans-serif;fill:#5B6B85}
-.chart .mb{fill:#93B4F5;transition:fill .15s}
-.chart .mb.cur{fill:#1D4ED8}
+.chart .ln{fill:none;stroke:#2563EB;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:#fff;stroke:#2563EB;stroke-width:2}
+.chart .pt.on{fill:#2563EB;stroke:#fff;stroke-width:2.5}
+.chart .cx{stroke:#93B4F5;stroke-width:1;stroke-dasharray:3 3}
 .chart .hit{fill:transparent;cursor:pointer}
-.chart .hit:hover+.mb,.chart .hit:focus+.mb{fill:#2563EB}
-.chart .val{font:600 12px Outfit,sans-serif;fill:#0F172A}
-.tip{position:absolute;transform:translate(-50%,-100%);background:#0F172A;color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px rgba(15,23,42,.25)}
-.msum{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.msum li{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--mute);line-height:1.35}
-.msum b{display:block;color:var(--ink);font-size:20px;letter-spacing:-.02em}
+.tip{position:absolute;transform:translate(-50%,calc(-100% - 12px));background:#1D4ED8;color:#fff;font-size:12.5px;line-height:1.3;text-align:center;padding:7px 12px;border-radius:10px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 18px rgba(29,78,216,.3)}
+.tip b{display:block;font-size:16px}
+.tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#1D4ED8;transform:translateX(-50%) rotate(45deg)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:#DCE8FF}
+.tl li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border:0}
+.tl .td{position:relative;width:12px;height:12px;border-radius:50%;background:#93B4F5;margin-top:5px;box-shadow:0 0 0 4px #fff}
+.tl li:first-child .td{background:#1D4ED8}
+.tl b{display:block;font-size:15px}.tl span{color:var(--mute);font-size:13.5px}
+.tl time{color:var(--mute);font-size:12.5px;white-space:nowrap;margin-top:2px}
 @media(max-width:1200px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1000px){.pgrid,.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.pgrid,.bgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.nav .grp{display:none}.nav a.on::before{display:none}}
-@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.rtable td:last-child::before{content:none}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.top .search kbd,.ibtn{display:none}.sbox{width:100%;order:5;margin:0}.rtable thead th:first-child{padding-left:10px}.rtable td.kbc::before{content:none}}
+@media(prefers-reduced-motion:reduce){.dz .cloud{animation:none}}
 </style>
 </head>
 <body>
@@ -286,54 +314,53 @@ table{font-size:13px}th,td{padding:8px 4px}
 <div class="who"><b id="whoName">María Rivas</b><span id="whoRole">Responsable de TI · Empresa Demo S.A. de C.V.</span></div>
 </aside>
 <div class="main">
-<header class="top"><div class="search">Buscar contrato, proveedor o cláusula…</div><span class="pill t" style="margin-left:auto">Modelo v2.3 · Base legal al 15/11/2026</span></header>
+<header class="top"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar contrato o cláusula…</span><kbd>Ctrl + K</kbd></div><span class="pill t" style="margin-left:auto">Modelo v2.3 · Base legal al 15/11/2026</span><button type="button" class="ibtn demo" aria-label="Notificaciones" data-msg="Notificación (demo): 1 contrato vence hoy para revisión."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button><button type="button" class="av demo" aria-label="Cuenta de María Rivas" data-msg="Cuenta (demo): María Rivas · Responsable de TI."><span>MR</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></header>
 <div class="content">
 
 <!-- 1. PANEL -->
 <section class="screen" id="s-panel">
-<div class="head"><div><h1>Buenos días, María</h1><p>Hay 3 contratos esperando la revisión de un abogado.</p></div>
-<a class="btn p" href="#subir"><svg width="20" height="20"><use href="#i-up"/></svg>Subir contrato</a></div>
+<div class="phead"><h1>Buenos días, María</h1><p>Aquí puedes subir, analizar y revisar tus contratos de tecnología. Hay <b>3 contratos</b> esperando la revisión de un abogado.</p></div>
 
 <div class="kpis">
-<div class="kp" style="--k:#2563EB"><span class="ki"><svg><use href="#i-doc"/></svg></span><div><small>Analizados en noviembre</small><b>6</b><em class="up">↑ 4 más que en octubre</em></div></div>
-<div class="kp" style="--k:#D97706"><span class="ki"><svg><use href="#i-rev"/></svg></span><div><small>Pendientes de revisión</small><b>3</b><em>13 % del total · 1 vence hoy</em></div></div>
-<div class="kp" style="--k:#16A34A"><span class="ki"><svg><use href="#i-ok"/></svg></span><div><small>Aprobados en 2026</small><b>20</b><em>87 % de los 23 analizados</em></div></div>
-<div class="kp" style="--k:#DC2626"><span class="ki"><svg><use href="#i-warn2"/></svg></span><div><small>Riesgo alto sin aprobar</small><b>1</b><em>RedPlus · requiere al abogado</em></div></div>
+<div class="kp"><span class="ki"><svg><use href="#i-doc"/></svg></span><div><b>3</b><small>Pendientes de revisión</small></div></div>
+<div class="kp"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>20</b><small>Aprobados</small></div><em class="delta">↑ +25 %</em></div>
+<div class="kp"><span class="ki"><svg><use href="#i-warn2"/></svg></span><div><b>1</b><small>En riesgo alto</small></div></div>
+<div class="kp"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><div><b>23</b><small>Total de contratos</small></div></div>
 </div>
 
 <div class="pgrid">
 <div class="card recent">
-<div class="rhead"><div><h2>Contratos recientes</h2><p>Se muestran los 6 más recientes de los 23 analizados en 2026.</p></div>
-<a href="#contratos" class="lnk">Ver todos →</a></div>
-<div class="tools">
-<label class="sbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="rq" placeholder="Buscar contrato o tipo…" aria-label="Buscar contrato o tipo"></label>
-<div class="chips" role="group" aria-label="Filtrar por estado"><button type="button" class="chip on" data-f="">Todos</button><button type="button" class="chip" data-f="Pendiente">Pendientes</button><button type="button" class="chip" data-f="Aprobado">Aprobados</button></div>
-</div>
-<div class="scroll"><table class="stack rtable"><thead><tr><th>Contrato</th><th>Tipo</th><th>Fecha de carga</th><th>Riesgo</th><th>Estado</th><th></th></tr></thead><tbody id="recent"></tbody></table></div>
-<p class="empty" id="rempty" hidden>No hay contratos que coincidan con la búsqueda.</p>
+<div class="ch"><span class="chi"><svg><use href="#i-doc"/></svg></span><h2>Contratos recientes</h2>
+<label class="sbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="rq" placeholder="Filtrar…" aria-label="Filtrar contratos recientes"></label>
+<a href="#contratos" class="lnk">Ver todos <span aria-hidden="true">→</span></a></div>
+<div class="scroll"><table class="stack rtable"><thead><tr><th>Contrato</th><th>Tipo</th><th>Riesgo</th><th>Estado</th><th>Fecha</th><th><span class="sr">Acciones</span></th></tr></thead><tbody id="recent"></tbody></table></div>
+<p class="empty" id="rempty" hidden>No hay contratos que coincidan.</p>
+<p class="note">Se muestran los 6 más recientes de los 23 contratos de 2026.</p>
 </div>
 
-<div class="pside">
+<div class="card upc">
+<span class="blob" aria-hidden="true"></span>
 <a class="dz" id="dz" href="#subir">
-<span class="dzi"><svg><use href="#i-doc"/></svg></span>
-<div><b>Arrastra tu contrato aquí</b><span>o haz clic para seleccionarlo</span><small>PDF · DOCX · hasta 20 MB</small></div>
+<svg class="cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.24"/><path d="m8 17 4-4 4 4"/></svg>
+<b>Analiza un nuevo contrato</b>
+<span>Sube tu contrato en PDF o Word y obtén un informe preliminar de riesgos y cumplimiento legal.</span>
+<small>Arrastra el archivo aquí · PDF o DOCX · hasta 20 MB</small>
 </a>
-<div class="card acts2"><h2>Últimas acciones del abogado</h2>
-<ol class="tl" id="tl"></ol>
-<a href="#bitacora" class="lnk">Ver bitácora completa →</a></div>
+<a class="btn p wide" href="#subir"><svg width="20" height="20"><use href="#i-up"/></svg>Subir contrato</a>
 </div>
 </div>
 
-<div class="card activity">
-<div class="rhead"><div><h2>Actividad de revisiones</h2><p>Contratos analizados por mes en 2026 · pase el cursor sobre una barra para ver el detalle.</p></div></div>
-<div class="agrid">
-<div class="chart" id="chart" role="img" aria-label="Contratos analizados por mes en 2026: enero 1, febrero 1, marzo 1, abril 2, mayo 1, junio 2, julio 3, agosto 1, septiembre 3, octubre 2, noviembre 6"><div class="tip" id="tip" hidden></div></div>
-<ul class="msum">
-<li><span class="mi" style="--k:#2563EB"><svg><use href="#i-doc"/></svg></span><div><b>6</b>contratos analizados este mes</div></li>
-<li><span class="mi" style="--k:#DC2626"><svg><use href="#i-warn2"/></svg></span><div><b>9</b>riesgos detectados (3 altos, 4 medios, 2 cláusulas faltantes)</div></li>
-<li><span class="mi" style="--k:#D97706"><svg><use href="#i-rev"/></svg></span><div><b>3</b>contratos pendientes de aprobación</div></li>
-<li><span class="mi" style="--k:#16A34A"><svg><use href="#i-ok"/></svg></span><div><b>87 %</b>de coincidencia entre la IA y el abogado</div></li>
-</ul>
+<div class="bgrid">
+<div class="card">
+<div class="ch"><span class="chi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><h2>Contratos analizados por mes</h2><p class="cs">Total acumulado en el año · este mes: 6 analizados y 9 riesgos detectados</p></div>
+<select class="ysel" aria-label="Año"><option>2026</option></select></div>
+<div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
+<table class="sr"><caption>Contratos analizados en 2026</caption><tr><th>Mes</th><th>En el mes</th><th>Acumulado</th></tr><tbody id="chartTable"></tbody></table>
+</div>
+
+<div class="card">
+<div class="ch"><span class="chi"><svg><use href="#i-rev"/></svg></span><h2>Actividad reciente</h2><a href="#bitacora" class="lnk">Ver historial <span aria-hidden="true">→</span></a></div>
+<ol class="tl" id="tl"></ol>
 </div>
 </div>
 </section>
@@ -581,39 +608,48 @@ const L={r:["dr","Alto"],a:["da","Medio"],v:["dv","Bajo"]};
 const row=(c,act)=>`<tr><td data-l="Contrato"><a href="#${c[4]}" style="font-weight:600;text-decoration:none">${c[0]}</a></td><td data-l="Tipo">${c[1]}</td><td data-l="Riesgo"><span class="nw" style="display:inline-flex;gap:6px;align-items:center"><i class="dot ${L[c[2]][0]}"></i>${L[c[2]][1]}</span></td><td data-l="${act?'Acción':'Estado'}">${act?`<a class="btn g sm" href="#informe">Revisar</a>`:`<span class="pill ${c[3]=='Aprobado'?'v':'a'}">${c[3]}</span>`}</td></tr>`;
 document.getElementById('all').innerHTML=C.map(c=>row(c)).join('');
 document.getElementById('pend').innerHTML=C.filter(c=>c[3]=='Pendiente').map(c=>row(c,1)).join('');
-// ---- Panel: contratos recientes con búsqueda y filtros ----
-const D=["27/11/2026","26/11/2026","25/11/2026","25/11/2026","22/11/2026","20/11/2026"];
-let rf="";const rq=document.getElementById('rq'),rb=document.getElementById('recent'),re=document.getElementById('rempty');
+// ---- Panel: contratos recientes (filtro, fila clicable y menú de acciones) ----
+const D=["27 nov 2026","26 nov 2026","25 nov 2026","25 nov 2026","22 nov 2026","20 nov 2026"];
+const rq=document.getElementById('rq'),rb=document.getElementById('recent'),re=document.getElementById('rempty');
 const drawRecent=()=>{const q=(rq.value||"").toLowerCase().trim();
-const rows=C.map((c,i)=>[c,D[i]]).filter(([c])=>(!rf||c[3]==rf)&&(!q||(c[0]+" "+c[1]).toLowerCase().includes(q)));
-rb.innerHTML=rows.map(([c,d])=>`<tr data-go="${c[4]}"><td data-l="Contrato"><a class="cn" href="#${c[4]}">${c[0]}</a></td><td data-l="Tipo">${c[1]}</td><td data-l="Fecha de carga" class="nw">${d}</td><td data-l="Riesgo"><span class="nw" style="display:inline-flex;gap:6px;align-items:center"><i class="dot ${L[c[2]][0]}"></i>${L[c[2]][1]}</span></td><td data-l="Estado"><span class="pill ${c[3]=='Aprobado'?'v':'a'}">${c[3]}</span></td><td data-l=""><a class="go" href="#${c[4]}">${c[3]=='Aprobado'?'Ver informe':'Ver análisis'} →</a></td></tr>`).join('');
+const rows=C.map((c,i)=>[c,D[i]]).filter(([c])=>!q||(c[0]+" "+c[1]+" "+c[3]).toLowerCase().includes(q));
+rb.innerHTML=rows.map(([c,d])=>`<tr data-go="${c[4]}"><td data-l="Contrato"><a class="cn" href="#${c[4]}"><svg><use href="#i-doc"/></svg>${c[0]}</a></td><td data-l="Tipo">${c[1]}</td><td data-l="Riesgo"><span class="nw" style="display:inline-flex;gap:8px;align-items:center"><i class="dot ${L[c[2]][0]}"></i>${L[c[2]][1]}</span></td><td data-l="Estado"><span class="st ${c[3]=='Aprobado'?'ap':'pe'}">${c[3]}</span></td><td data-l="Fecha" class="nw">${d}</td><td class="kbc"><div class="kb"><button type="button" aria-label="Acciones" aria-haspopup="true">⋮</button><div class="menu" hidden><a href="#${c[4]}">${c[3]=='Aprobado'?'Ver informe final':'Ver análisis'}</a><a href="#bitacora">Ver en la bitácora</a></div></div></td></tr>`).join('');
 re.hidden=rows.length>0;};
 rq.addEventListener('input',drawRecent);
-document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{rf=b.dataset.f;document.querySelectorAll('.chips .chip').forEach(x=>x.classList.toggle('on',x==b));drawRecent();}));
-rb.addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr&&!e.target.closest('a'))location.hash=tr.dataset.go;});
+rb.addEventListener('click',e=>{const kb=e.target.closest('.kb');
+if(kb){if(e.target.closest('button')){const m=kb.querySelector('.menu'),open=m.hidden;document.querySelectorAll('.kb .menu').forEach(x=>x.hidden=true);m.hidden=!open;}return;}
+const tr=e.target.closest('tr');if(tr&&!e.target.closest('a'))location.hash=tr.dataset.go;});
+document.addEventListener('click',e=>{if(!e.target.closest('.kb'))document.querySelectorAll('.kb .menu').forEach(x=>x.hidden=true)});
 drawRecent();
-// ---- Últimas acciones del abogado (de la bitácora) ----
-const TL=[["#16A34A","Lic. Ana Lucía Romero aprobó el informe de Nubetek","27/11/2026 · 10:45"],["#2563EB","Corrigió la cláusula de responsabilidad (Nubetek)","27/11/2026 · 10:42"],["#2563EB","Aceptó la observación sobre datos personales (Nubetek)","27/11/2026 · 10:39"],["#D97706","J. Hernández impugnó una observación de CodeSur","26/11/2026 · 16:05"]];
-document.getElementById('tl').innerHTML=TL.map(t=>`<li><span class="td" style="--k:${t[0]}"></span><div>${t[1]}<small>${t[2]}</small></div></li>`).join('');
+// ---- Actividad reciente (tomada de la bitácora) ----
+const TL=[["Contrato aprobado","Nubetek S.A. de C.V. · Lic. Ana Lucía Romero","27 nov · 10:45"],["Cláusula corregida por la abogada","Nubetek S.A. de C.V. · Responsabilidad","27 nov · 10:42"],["Observación impugnada","CodeSur – App de ventas · enviada al comité","26 nov · 16:05"],["Análisis completado","RedPlus – Soporte técnico 24/7","25 nov · 08:34"]];
+document.getElementById('tl').innerHTML=TL.map(t=>`<li><span class="td"></span><div><b>${t[0]}</b><span>${t[1]}</span></div><time>${t[2]}</time></li>`).join('');
 // ---- Zona de arrastrar y soltar (demo) ----
 const dz=document.getElementById('dz');
 ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
 dz.addEventListener('drop',()=>{location.hash='subir'});
-// ---- Gráfico: contratos analizados por mes (2026) ----
-(()=>{const M=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],MF=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre"],V=[1,1,1,2,1,2,3,1,3,2,6];
+// ---- Gráfico: contratos analizados en 2026 (total acumulado por mes) ----
+(()=>{const M=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],MF=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre"],V=[1,1,1,2,1,2,3,1,3,2,6];
+const A=[];V.reduce((s,v,i)=>(A[i]=s+v),0);
+document.getElementById('chartTable').innerHTML=M.map((m,i)=>`<tr><td>${MF[i]}</td><td>${V[i]}</td><td>${A[i]}</td></tr>`).join('');
 const el=document.getElementById('chart'),tip=document.getElementById('tip');
-const W=640,H=230,pl=28,pr=6,pt=18,pb=26,cw=W-pl-pr,ch=H-pt-pb,max=6,bw=cw/V.length;
-let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
-[0,2,4,6].forEach(t=>{const y=pt+ch-(t/max)*ch;s+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text class="ax" x="${pl-8}" y="${y+4}" text-anchor="end">${t}</text>`;});
-V.forEach((v,i)=>{const w=Math.min(34,bw-10),x=pl+i*bw+(bw-w)/2,h=(v/max)*ch,y=pt+ch-h,r=4;
-s+=`<rect class="hit" x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ch}" tabindex="0" data-i="${i}"><title>${MF[i]}: ${v}</title></rect>`;
-s+=`<path class="mb${i==V.length-1?' cur':''}" d="M${x},${y+h} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h} Z"/>`;
-s+=`<text class="ax" x="${x+w/2}" y="${H-6}" text-anchor="middle">${M[i]}</text>`;
-if(i==V.length-1)s+=`<text class="val" x="${x+w/2}" y="${y-6}" text-anchor="middle">${v}</text>`;});
+const W=640,H=270,pl=30,pr=14,pt=56,pb=28,cw=W-pl-pr,ch=H-pt-pb,max=25;
+const X=i=>pl+i*(cw/(V.length-1)),Y=v=>pt+ch-(v/max)*ch;
+let d="";A.forEach((v,i)=>{if(!i){d=`M${X(0)},${Y(v)}`;return}const x0=X(i-1),x1=X(i),mx=(x0+x1)/2;d+=` C${mx},${Y(A[i-1])} ${mx},${Y(v)} ${x1},${Y(v)}`;});
+let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".28"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs>`;
+[0,5,10,15,20,25].forEach(t=>{s+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${pl-10}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;});
+s+=`<path d="${d} L${X(A.length-1)},${Y(0)} L${X(0)},${Y(0)} Z" fill="url(#ag)"/><path class="ln" d="${d}"/><line class="cx" id="cx" x1="0" x2="0" y1="${pt}" y2="${Y(0)}" visibility="hidden"/>`;
+A.forEach((v,i)=>{s+=`<circle class="pt${i==A.length-1?' on':''}" cx="${X(i)}" cy="${Y(v)}" r="${i==A.length-1?6:4.5}"/><text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${M[i]}</text>`;});
+const sw=cw/(V.length-1);A.forEach((v,i)=>{s+=`<rect class="hit" x="${X(i)-sw/2}" y="${pt}" width="${sw}" height="${ch}" tabindex="0" data-i="${i}"/>`;});
 s+=`</svg>`;el.insertAdjacentHTML('afterbegin',s);
-const show=t=>{const i=+t.dataset.i,r=el.getBoundingClientRect(),b=t.getBoundingClientRect();tip.textContent=`${MF[i].charAt(0).toUpperCase()+MF[i].slice(1)} 2026: ${V[i]} ${V[i]==1?'contrato':'contratos'}`;tip.style.left=(b.left-r.left+b.width/2)+'px';tip.style.top=(pt/H*r.height+(1-V[i]/max)*ch/H*r.height-8)+'px';tip.hidden=false;};
-el.querySelectorAll('.hit').forEach(t=>{t.addEventListener('mouseenter',()=>show(t));t.addEventListener('focus',()=>show(t));t.addEventListener('mouseleave',()=>tip.hidden=true);t.addEventListener('blur',()=>tip.hidden=true);});})();
+const cx=el.querySelector('#cx'),pts=el.querySelectorAll('.pt');
+const show=i=>{const r=el.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
+tip.innerHTML=`<b>${A[i]} contratos</b>${MF[i]}: ${V[i]} ${V[i]==1?'nuevo':'nuevos'}`;tip.style.left=(X(i)*sx)+'px';tip.style.top=(Y(A[i])*sy)+'px';tip.hidden=false;
+cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.setAttribute('visibility','visible');pts.forEach((p,k)=>p.classList.toggle('on',k==i));};
+const reset=()=>{cx.setAttribute('visibility','hidden');show(A.length-1);cx.setAttribute('visibility','hidden');};
+el.querySelectorAll('.hit').forEach(t=>{const i=+t.dataset.i;t.addEventListener('mouseenter',()=>show(i));t.addEventListener('focus',()=>show(i));t.addEventListener('mouseleave',reset);t.addEventListener('blur',reset);});
+requestAnimationFrame(reset);addEventListener('resize',reset);addEventListener('hashchange',()=>setTimeout(reset,30));})();
 const H=["Fecha","Usuario","Contrato","Modelo","Decisión de la IA","Decisión del abogado","Justificación"];
 const G=[
 ["27/11/2026 10:42","A. L. Romero","Nubetek – Nube","v2.3","Riesgo alto · Responsabilidad (92 %)","Corregida","Amplía exclusiones a confidencialidad"],
