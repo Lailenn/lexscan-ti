@@ -535,6 +535,31 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 .revb:hover{background:#EEF4FF}
 @media(max-width:1200px){.pkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pnext{min-height:60px}}
 @media(max-width:600px){.pkpis{grid-template-columns:minmax(0,1fr)}.pfil{margin-left:0;width:100%}.ptab thead th:first-child{padding-left:14px}}
+/* ===== bitácora ===== */
+.bkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.bkpis small{display:block;font-size:13.5px;color:#334155;font-weight:500}
+.bkpis em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:600;margin-top:4px}
+.bkpis em.up{color:#15803D;background:#EAF7EF;border-radius:999px;padding:2px 8px}
+.pki.g{background:#EAF7EF;color:#16A34A}
+.bfil{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.fl2{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-right:4px}
+.bfil .sel2{padding:0 14px}
+.clr{margin-left:auto;border:0;background:none;cursor:pointer;font-family:inherit}
+.exp{position:relative}.exp .menu{top:52px}
+.exp .btn span{font-size:12px}
+.kb.exp>button.btn{width:auto;height:auto;min-height:48px;padding:0 18px;font-size:15px;line-height:1;border:1px solid #C9DBF5;background:#fff;border-radius:12px;color:var(--ink);white-space:nowrap}
+.blog{border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(37,99,235,.06)}
+.btab thead th{background:#F5F8FD;border:0;padding:12px 12px}
+.btab thead th:first-child{border-radius:10px 0 0 10px}.btab thead th:last-child{border-radius:0 10px 10px 0}
+.btab td{vertical-align:middle;padding:12px;font-size:14px}
+.btab tbody tr:hover{background:#F7FAFF}
+.dia{display:inline-flex;align-items:center;gap:8px}
+.dia i{flex:none;width:10px;height:10px;border-radius:50%}
+.dia .r{background:#DC2626}.dia .a{background:#E0A100}.dia .g{background:#16A34A}.dia .n{background:#CBD5E1}
+.dl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.dl.cor{background:#E6F5EC;color:#15803D}.dl.ace{background:#E6EEFF;color:#1D4ED8}.dl.imp{background:#FFF4DB;color:#92400E}.dl.des{background:#FDECEC;color:#B91C1C}.dl.com{background:#E6EEFF;color:#1D4ED8}
+@media(max-width:1200px){.bkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bkpis{grid-template-columns:minmax(0,1fr)}.clr{margin-left:0}}
 </style>
 </head>
 <body>
@@ -893,13 +918,31 @@ li.on .here{display:inline-block;animation:bobh 1.6s ease-in-out infinite}
 
 <!-- 7. BITÁCORA -->
 <section class="screen" id="s-bitacora">
-<div class="head"><div><h1>Bitácora y auditoría</h1><p>Vista de administrador · Registro inalterable de cada análisis y decisión.</p></div>
-<button class="btn danger demo" data-msg="Formulario de incidente (demo): se registraría, se clasificaría como leve, grave o crítico y se notificaría al comité.">Reportar error / incidente</button></div>
-<div class="grid3" style="margin-bottom:16px">
-<div class="card kpi"><span>Coincidencia IA – abogado (noviembre)</span><b>87 %</b></div>
-<div class="card kpi"><span>Impugnaciones «No estoy de acuerdo»</span><b>5</b></div>
-<div class="card kpi" style="border-top-color:var(--grndot)"><span>Incidentes abiertos</span><b>0</b></div></div>
-<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Usuario</th><th>Contrato</th><th>Modelo</th><th>Decisión de la IA</th><th>Decisión del abogado</th><th>Justificación</th></tr></thead><tbody id="log"></tbody></table></div></div>
+<div class="ihead">
+<div class="it"><span class="iti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></span><div><h1>Bitácora y auditoría</h1><p>Vista de administrador · Registro inalterable de cada análisis y decisión.</p></div></div>
+<div class="facts">
+<div class="kb exp"><button type="button" class="btn g" aria-haspopup="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Exportar registro <span aria-hidden="true">▾</span></button><div class="menu" hidden><a href="#bitacora" class="demo" data-msg="Exportación simulada: registro en PDF.">Exportar en PDF</a><a href="#bitacora" class="demo" data-msg="Exportación simulada: registro en CSV (Excel).">Exportar en CSV</a></div></div>
+<button type="button" class="btn p demo" data-msg="Formulario de incidente (demo): se registraría, se clasificaría como leve, grave o crítico y se notificaría al comité en un máximo de 72 horas."><svg width="18" height="18"><use href="#i-warn2"/></svg>Reportar incidente</button>
+</div>
+</div>
+<div class="bkpis">
+<div class="pk"><span class="pki b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 17v-5M12 17V8M16 17v-8M20 17v-3"/></svg></span><div><small>Coincidencia IA – abogado</small><b>87 %</b><em class="up">↑ +4 pp vs. mes anterior</em></div></div>
+<div class="pk"><span class="pki b"><svg><use href="#i-doc"/></svg></span><div><small>Impugnaciones</small><b>5</b></div></div>
+<div class="pk"><span class="pki g"><svg><use href="#i-warn2"/></svg></span><div><small>Incidentes abiertos</small><b>0</b></div></div>
+<div class="pk"><span class="pki b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><div><small>Registros totales</small><b>126</b></div></div>
+</div>
+<div class="bfil">
+<span class="fl2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>Filtros</span>
+<label class="sel2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="sr">Fecha</span><select id="bF"><option value="">Rango de fechas</option><option>27/11/2026</option><option>26/11/2026</option><option>25/11/2026</option><option>24/11/2026</option></select></label>
+<label class="sel2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="sr">Usuario</span><select id="bU"><option value="">Todos los usuarios</option><option>A. L. Romero</option><option>J. Hernández</option><option>R. Alvarado</option></select></label>
+<label class="sel2"><svg width="16" height="16"><use href="#i-doc"/></svg><span class="sr">Contrato</span><select id="bC"><option value="">Todos los contratos</option><option>Nubetek</option><option>CodeSur</option><option>Softcentro</option></select></label>
+<label class="sel2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg><span class="sr">Modelo</span><select id="bM"><option value="">Todos los modelos</option><option>v2.3</option><option>v2.2</option></select></label>
+<button type="button" class="lnk clr" id="bClr">Limpiar filtros</button>
+</div>
+<div class="card blog">
+<div class="scroll"><table class="stack btab"><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Contrato</th><th>Modelo</th><th>Decisión de la IA</th><th>Decisión del abogado</th><th>Justificación</th><th>Acciones</th></tr></thead><tbody id="log"></tbody></table></div>
+<p class="empty" id="bempty" hidden>No hay registros con esos filtros.</p>
+</div>
 </section>
 
 <!-- 8. FICHA -->
@@ -1031,8 +1074,17 @@ const G=[
 ["26/11/2026 16:05","J. Hernández","CodeSur – Desarrollo","v2.3","Riesgo medio · Propiedad intelectual (68 %)","Impugnada","Confianza baja; enviada al comité"],
 ["25/11/2026 09:12","J. Hernández","Softcentro – Licencia","v2.2","Riesgo bajo · Renovación (90 %)","Descartada","Renovación manual, sin riesgo"],
 ["24/11/2026 14:30","R. Alvarado","—","v2.2 → v2.3","Actualización del modelo","Aprobada por comité","Acta del comité N.º 11"]];
-const cls=v=>v=='Impugnada'?'a':v=='Descartada'?'r':v=='Corregida'?'v':'b';
-document.getElementById('log').innerHTML=G.map(g=>`<tr>${g.map((v,i)=>`<td data-l="${H[i]}"${i==0?' class="nw"':''}>${i==5?`<span class="pill ${cls(v)}">${v}</span>`:v}</td>`).join('')}</tr>`).join('');
+// ---- Bitácora: filtros y etiquetas ----
+const DL={"Corregida":["cor","✓"],"Aceptada":["ace","✓"],"Impugnada":["imp","⚠"],"Descartada":["des","✕"],"Aprobada por comité":["com","👥"]};
+const dot=t=>/^Riesgo alto/.test(t)?'r':/^Riesgo medio/.test(t)?'a':/^Riesgo bajo/.test(t)?'g':'n';
+const bF=document.getElementById('bF'),bU=document.getElementById('bU'),bC=document.getElementById('bC'),bM=document.getElementById('bM'),lg=document.getElementById('log');
+const drawLog=()=>{const rows=G.filter(g=>(!bF.value||g[0].startsWith(bF.value))&&(!bU.value||g[1]==bU.value)&&(!bC.value||g[2].startsWith(bC.value))&&(!bM.value||g[3].includes(bM.value)));
+lg.innerHTML=rows.map(g=>{const d=DL[g[5]]||["ace",""];return `<tr><td data-l="Fecha y hora" class="nw">${g[0]}</td><td data-l="Usuario" class="nw">${g[1]}</td><td data-l="Contrato">${g[2]}</td><td data-l="Modelo" class="nw">${g[3]}</td><td data-l="Decisión de la IA"><span class="dia"><i class="${dot(g[4])}"></i>${g[4]}</span></td><td data-l="Decisión del abogado"><span class="dl ${d[0]}">${d[1]} ${g[5]}</span></td><td data-l="Justificación">${g[6]}</td><td data-l="Acciones"><div class="kb"><button type="button" aria-label="Acciones del registro" aria-haspopup="true">⋮</button><div class="menu" hidden><a href="#informe">Ver informe del contrato</a><a href="#bitacora" class="demo" data-msg="Detalle del registro (demo): versión del modelo, señalamiento, decisión y firma.">Ver detalle del registro</a></div></div></td></tr>`}).join('');
+document.getElementById('bempty').hidden=rows.length>0;};
+[bF,bU,bC,bM].forEach(s=>s.addEventListener('change',drawLog));
+document.getElementById('bClr').addEventListener('click',()=>{[bF,bU,bC,bM].forEach(s=>s.value='');drawLog();});
+document.getElementById('s-bitacora').addEventListener('click',e=>{const kb=e.target.closest('.kb');if(kb&&e.target.closest('button')){const m=kb.querySelector('.menu'),open=m.hidden;document.querySelectorAll('.kb .menu').forEach(x=>x.hidden=true);m.hidden=!open;}const dm=e.target.closest('.menu .demo');if(dm){e.preventDefault();setTimeout(()=>say(dm.dataset.msg),0);dm.closest('.menu').hidden=true;}});
+drawLog();
 const flow=["panel","subir","procesando","informe","revision","final","bitacora","ficha"];
 const names=["Panel","Subir contrato","Procesando","Informe preliminar","Revisión del abogado","Informe final","Bitácora","Ficha del sistema"];
 const users={revision:["Lic. Ana Lucía Romero","Abogada revisora"],bitacora:["Roberto Alvarado","Administrador del sistema"],config:["Roberto Alvarado","Administrador del sistema"]};
