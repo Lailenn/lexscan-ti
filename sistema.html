@@ -325,6 +325,60 @@ table.sr{display:block}
 .stip::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;background:#0F172A;transform:translateY(-50%) rotate(45deg)}
 .side .nav{overflow-y:auto;overflow-x:hidden}
 @media(max-height:860px){.sav{display:none}.side .nav a,.side .out{min-height:42px}}
+/* ===== flujo de análisis grande ===== */
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 20px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.flow .fl{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-right:10px;color:var(--ink)}
+.flow .fl svg{width:24px;height:24px;color:#1E3A8A}
+.flow a{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:999px;background:#fff;border:1px solid #DCE6F5;text-decoration:none;color:var(--ink);font-weight:500;font-size:15.5px;box-shadow:0 4px 12px rgba(37,99,235,.05);transition:background .2s,border-color .2s,transform .2s}
+.flow a:hover{border-color:#9EBBEF;transform:translateY(-1px)}
+.flow a i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#EEF3FB;color:#1E3A8A;font-weight:700;font-size:14px}
+.flow a.on{background:linear-gradient(180deg,#2F67E8,#1D4ED8);border-color:#1D4ED8;color:#fff;box-shadow:0 8px 18px rgba(29,78,216,.3)}
+.flow a.on i{background:rgba(255,255,255,.25);color:#fff}
+.flow a.done{border-color:#BBD0F5;background:#F3F7FF}
+.flow a.done i{background:#1D4ED8;color:#fff}
+.flow .sep{width:26px;height:2px;border-radius:2px;background:#D6E2F5}
+.flow .sep.done{background:#1D4ED8}
+.proto .steps{display:none}
+.ibtn.help{font-weight:700;font-size:17px}
+/* ===== pantalla subir ===== */
+.up2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.up2>.card{border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(37,99,235,.06)}
+.upl{display:flex;flex-direction:column;gap:16px}
+.drop2{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:34px 20px;border:2px dashed #C3D5F2;border-radius:18px;background:#FAFCFF;transition:border-color .2s,background .2s}
+.drop2.over{border-color:#1D4ED8;background:#EEF4FF}
+.dicon{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:#E7EFFF;color:#1D4ED8;margin-bottom:6px;animation:cl 3s ease-in-out infinite}
+.dicon svg{width:44px;height:44px}
+.drop2 b{font-size:21px;letter-spacing:-.02em}
+.drop2>span{color:var(--mute);font-size:14.5px;max-width:46ch}
+.drop2>span.dicon{color:#1D4ED8;max-width:none}
+.drop2 .btn{margin-top:8px;min-height:50px;padding:0 26px;border-radius:12px;font-size:16px;box-shadow:0 10px 20px rgba(29,78,216,.25)}
+.frow{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.ficon{position:relative;flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:#E7EFFF;color:#1D4ED8}
+.ficon svg{width:28px;height:28px}
+.ficon em{position:absolute;bottom:9px;font-style:normal;font-size:9.5px;font-weight:800;background:#1D4ED8;color:#fff;border-radius:4px;padding:0 4px}
+.frow>div{flex:1}.frow b{display:block;font-size:15.5px;overflow-wrap:anywhere}.frow small{display:block;color:var(--mute);font-size:13.5px}
+.okc{flex:none;width:28px;height:28px;color:#1E9E57}
+.kbtn{flex:none;width:34px;height:34px;border:0;background:none;border-radius:8px;cursor:pointer;font-size:20px;color:#334155}
+.kbtn:hover{background:#EEF3FB}
+.cfg{display:flex;flex-direction:column}
+.lbl2{font-weight:700;font-size:16px;margin:0 0 10px}
+.types2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.types2 label{display:flex;align-items:center;gap:12px;margin:0;padding:12px 14px;border:1.5px solid #DCE6F5;border-radius:14px;cursor:pointer;font-weight:500;font-size:15px;line-height:1.25;background:#fff;transition:border-color .2s,background .2s}
+.types2 label:hover{border-color:#9EBBEF}
+.types2 input{width:20px;height:20px;accent-color:#1D4ED8;flex:none;margin:0}
+.types2 svg{width:24px;height:24px;flex:none;color:#1D4ED8}
+.types2 label:has(input:checked){border-color:#1D4ED8;background:#EEF4FF;box-shadow:0 0 0 3px rgba(29,78,216,.12);font-weight:600}
+.selw{display:flex;align-items:center;gap:12px;border:1.5px solid #DCE6F5;border-radius:14px;padding:0 14px;background:#fff;margin-bottom:18px}
+.selw:focus-within{border-color:#1D4ED8;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.selw svg{width:24px;height:24px;flex:none;color:#1E3A8A}
+.selw select{flex:1;border:0;outline:none;background:transparent;font:600 16px Outfit,sans-serif;color:var(--ink);padding:14px 0;cursor:pointer}
+.consent{display:grid;gap:12px;padding:16px;border-radius:14px;background:#F3F7FE;border:1px solid #E1EAF8;margin-bottom:18px}
+.consent .check{font-size:14px}
+.go2{margin-top:auto;width:100%;min-height:58px;border-radius:14px;font-size:18px;gap:12px;box-shadow:0 12px 24px rgba(29,78,216,.3)}
+.go2 span{font-size:20px;transition:transform .2s}.go2:hover span{transform:translateX(4px)}
+@media(max-width:1000px){.up2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.flow .sep{display:none}.flow a{padding:7px 12px 7px 8px;font-size:14px}.types2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.dicon{animation:none}}
 </style>
 </head>
 <body>
@@ -346,7 +400,7 @@ table.sr{display:block}
 </svg>
 
 <div class="proto"><a class="home" href="index.html">← Inicio</a><b>Prototipo visual NO FUNCIONAL</b><span>Datos ficticios · Solo demostrativo</span>
-<nav class="steps" aria-label="Pantallas del flujo" id="steps"></nav></div>
+</div>
 
 
 <div class="app" id="app">
@@ -369,8 +423,9 @@ table.sr{display:block}
 <a class="out" href="index.html" data-t="Volver a la página de inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span class="tx">Volver al inicio</span></a>
 </aside>
 <div class="main">
-<header class="top"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar contrato o cláusula…</span><kbd>Ctrl + K</kbd></div><span class="pill t" style="margin-left:auto">Modelo v2.3 · Base legal al 15/11/2026</span><button type="button" class="ibtn demo" aria-label="Notificaciones" data-msg="Notificación (demo): 1 contrato vence hoy para revisión."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button><button type="button" class="av demo" aria-label="Cuenta de María Rivas" data-msg="Cuenta (demo): María Rivas · Responsable de TI."><span id="topAv">MR</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></header>
+<header class="top"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar contrato o cláusula…</span><kbd>Ctrl + K</kbd></div><span class="pill t" style="margin-left:auto">Modelo v2.3 · Base legal al 15/11/2026</span><button type="button" class="ibtn help demo" aria-label="Ayuda" data-msg="Ayuda (demo): guía corta y video de inducción para interpretar el semáforo.">?</button><button type="button" class="ibtn demo" aria-label="Notificaciones" data-msg="Notificación (demo): 1 contrato vence hoy para revisión."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button><button type="button" class="av demo" aria-label="Cuenta de María Rivas" data-msg="Cuenta (demo): María Rivas · Responsable de TI."><span id="topAv">MR</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></header>
 <div class="content">
+<nav class="flow" aria-label="Flujo de análisis" id="steps"></nav>
 
 <!-- 1. PANEL -->
 <section class="screen" id="s-panel">
@@ -423,24 +478,41 @@ table.sr{display:block}
 <!-- 2. SUBIR -->
 <section class="screen" id="s-subir">
 <div class="head"><div><h1>Subir contrato</h1><p>Paso 1 de 5 · Cargue el documento y elija el tipo de contrato.</p></div></div>
-<div class="up">
-<div class="card">
-<div class="drop"><svg><use href="#i-up"/></svg><h3>Arrastre aquí su contrato</h3><p style="color:var(--mute);font-size:14px">PDF o Word (.docx), hasta 20 MB. Los documentos escaneados se leen con OCR.</p><span class="btn g sm">Seleccionar archivo</span></div>
-<div class="file"><svg width="34" height="34" style="color:var(--red)"><use href="#i-doc"/></svg><div style="flex:1"><b>Contrato_Nube_Nubetek_2026.pdf</b><small style="display:block;color:var(--mute)">2,4 MB · 14 páginas · listo</small></div><svg width="22" height="22" style="color:var(--grndot)"><use href="#i-ok"/></svg></div>
+<div class="up2">
+<div class="card upl">
+<div class="drop2" id="drop2">
+<span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"/><path d="M14 2v6h6"/><path d="M20 8v4"/><path d="M8 15h6M11 12v6"/><path d="m16 19 3-3 3 3M19 16v6"/></svg></span>
+<b>Arrastra y suelta tu contrato aquí</b>
+<span>PDF o Word (.docx), hasta 20 MB. Los documentos escaneados se leen con OCR.</span>
+<button type="button" class="btn p demo" data-msg="Selector de archivos (demo): en el sistema real se abriría el explorador de archivos."><svg width="20" height="20"><use href="#i-up"/></svg>Seleccionar archivo</button>
 </div>
-<div class="card">
-<div class="field"><label>Tipo de contrato</label><div class="types">
-<label><input type="radio" name="tipo">Licencia de software</label>
-<label><input type="radio" name="tipo" checked>Servicios en la nube</label>
-<label><input type="radio" name="tipo">Desarrollo a la medida</label>
-<label><input type="radio" name="tipo">SLA</label>
-<label><input type="radio" name="tipo">NDA</label></div></div>
-<div class="field"><label for="prov">Proveedor (opcional)</label><input id="prov" type="text" value="Nubetek S.A. de C.V."></div>
-<div class="field" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px">
-<label class="check"><input type="checkbox" checked><span>He leído el <u>aviso de privacidad</u> y autorizo el tratamiento del documento. Los datos personales se enmascaran antes del análisis y el contrato original se elimina 90 días después de cerrada la revisión.</span></label>
-<label class="check" style="margin-top:10px"><input type="checkbox"><span>Permitir que este contrato, ya anonimizado, se use para mejorar el modelo (opcional).</span></label></div>
-<a class="btn p" href="#procesando" style="width:100%">Analizar</a>
-</div></div>
+<div class="frow">
+<span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>PDF</em></span>
+<div><b>Contrato_Nube_Nubetek_2026.pdf</b><small>2,4 MB · 14 páginas · listo para analizar</small></div>
+<svg class="okc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+<button type="button" class="kbtn demo" aria-label="Opciones del archivo" data-msg="Opciones (demo): reemplazar o quitar el archivo.">⋮</button>
+</div>
+</div>
+
+<div class="card cfg">
+<label class="lbl2">Tipo de contrato</label>
+<div class="types2" role="radiogroup" aria-label="Tipo de contrato">
+<label><input type="radio" name="tipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Licencia de software</span></label>
+<label><input type="radio" name="tipo" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>Servicios en la nube</span></label>
+<label><input type="radio" name="tipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg><span>Desarrollo a la medida</span></label>
+<label><input type="radio" name="tipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>SLA</span></label>
+<label><input type="radio" name="tipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>NDA</span></label>
+</div>
+<label class="lbl2" for="prov">Proveedor (opcional)</label>
+<div class="selw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>
+<select id="prov"><option>Nubetek S.A. de C.V.</option><option>CodeSur</option><option>RedPlus</option><option>Softcentro</option><option>Otro proveedor…</option></select></div>
+<div class="consent">
+<label class="check"><input type="checkbox" checked><span>He leído el <u>aviso de privacidad</u> y autorizo el tratamiento del documento. Los datos personales se enmascaran antes del análisis y el original se elimina 90 días después de cerrada la revisión.</span></label>
+<label class="check"><input type="checkbox"><span>Permitir que este contrato, ya anonimizado, se use para mejorar el modelo (opcional).</span></label>
+</div>
+<a class="btn p go2" href="#procesando"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 14.06 2 22M14 2l1.5 4.5L20 8l-4.5 1.5L14 14l-1.5-4.5L8 8l4.5-1.5z"/></svg>Analizar contrato<span aria-hidden="true">→</span></a>
+</div>
+</div>
 </section>
 
 <!-- 3. PROCESANDO -->
@@ -720,7 +792,7 @@ const names=["Panel","Subir contrato","Procesando","Informe preliminar","Revisi�
 const users={revision:["Lic. Ana Lucía Romero","Abogada revisora"],bitacora:["Roberto Alvarado","Administrador del sistema"],config:["Roberto Alvarado","Administrador del sistema"]};
 const steps=document.getElementById('steps');
 const F=["subir","procesando","informe","revision","final"],FN=["Subir","Análisis","Informe preliminar","Revisión del abogado","Informe final"];
-steps.innerHTML=`<span class="lbl">Flujo de análisis:</span>`+F.map((f,i)=>`<a href="#${f}"><i>${i+1}</i>${FN[i]}</a>`).join("");
+steps.innerHTML=`<span class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v3M7 17l4-6M17 17l-4-6"/></svg>Flujo de análisis</span>`+F.map((f,i)=>(i?`<span class="sep"></span>`:"")+`<a href="#${f}"><i>${i+1}</i>${FN[i]}</a>`).join("");
 const valid=[...flow,"contratos","pendientes","config"];
 const toast=document.getElementById('toast');let tt;
 const say=m=>{toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,3200)};
@@ -728,7 +800,7 @@ const go=()=>{
 let h=location.hash.slice(1);if(!valid.includes(h))h="panel";
 document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id=="s-"+h));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k.split(' ').includes(h)));
-const fi=F.indexOf(h);steps.hidden=fi<0;steps.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i==fi);a.classList.toggle('done',i<fi)});
+const fi=F.indexOf(h);steps.hidden=fi<0;steps.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i==fi);a.classList.toggle('done',i<fi)});steps.querySelectorAll('.sep').forEach((s,i)=>s.classList.toggle('done',i<fi));
 const u=users[h]||["María Rivas","Responsable de TI · Empresa Demo S.A. de C.V."];
 document.getElementById('whoName').textContent=u[0];document.getElementById('whoRole').textContent=u[1];
 const pn=u[0].replace(/^Lic\. /,'').split(' '),ii=(pn[0][0]+pn[pn.length-1][0]).toUpperCase();
@@ -741,6 +813,11 @@ const side=document.getElementById('side'),stog=document.getElementById('stog');
 const setSide=o=>{side.classList.toggle('open',o);stog.setAttribute('aria-expanded',o);stog.setAttribute('aria-label',o?'Ocultar nombres del menú':'Mostrar nombres del menú');try{localStorage.setItem('lx-side',o?'1':'0')}catch(e){}};
 let so=false;try{so=localStorage.getItem('lx-side')==='1'}catch(e){}
 setSide(so);stog.addEventListener('click',()=>setSide(!side.classList.contains('open')));
+// zona de arrastrar y soltar de la pantalla Subir (demo)
+const d2=document.getElementById('drop2');
+['dragenter','dragover'].forEach(ev=>d2.addEventListener(ev,e=>{e.preventDefault();d2.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>d2.addEventListener(ev,e=>{e.preventDefault();d2.classList.remove('over')}));
+d2.addEventListener('drop',()=>say('Archivo recibido (demo): en el sistema real se cargaría y se revisaría su formato.'));
 // nombre de cada ícono al pasar el mouse (solo con el menú cerrado) y sin anillo tras hacer clic
 const stip=document.createElement('div');stip.className='stip';stip.hidden=true;document.body.appendChild(stip);
 side.querySelectorAll('[data-t]').forEach(el=>{
