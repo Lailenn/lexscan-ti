@@ -273,6 +273,48 @@ table{font-size:13px}th,td{padding:8px 4px}
 @media(max-width:860px){.nav .grp{display:none}.nav a.on::before{display:none}}
 @media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.top .search kbd,.ibtn{display:none}.sbox{width:100%;order:5;margin:0}.rtable thead th:first-child{padding-left:10px}.rtable td.kbc::before{content:none}}
 @media(prefers-reduced-motion:reduce){.dz .cloud{animation:none}}
+/* ===== menú lateral flotante ===== */
+.app{grid-template-columns:auto minmax(0,1fr)}
+.side{position:sticky;top:14px;align-self:start;margin:14px 0 14px 14px;height:calc(100vh - 62px);min-height:560px;width:88px;border-radius:30px;background:linear-gradient(180deg,#5C8DF2 0%,#3F72E6 55%,#3563D9 100%);padding:18px 12px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;box-shadow:0 18px 40px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:width .3s cubic-bezier(.4,0,.2,1);z-index:6}
+.side.open{width:276px}
+.stog{position:absolute;right:-17px;top:46px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#2557D6;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(15,23,42,.18);transition:transform .3s;z-index:2}
+.side.open .stog{transform:rotate(180deg)}
+.sav{display:flex;align-items:center;gap:12px;padding:0 2px 12px;border-bottom:1px solid rgba(255,255,255,.18)}
+.avc{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#1E3A8A,#2557D6);font-weight:700;font-size:20px;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.sinfo,.side .tx{opacity:0;width:0;overflow:hidden;white-space:nowrap;transition:opacity .2s}
+.side.open .sinfo,.side.open .tx{opacity:1;width:auto}
+.sinfo b{display:block;font-size:15px}.sinfo span{display:block;font-size:11.5px;color:#DCE8FF;white-space:normal;line-height:1.3;max-width:150px}
+.sst{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;margin:6px 4px 4px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none}
+.sst i{position:absolute;left:calc(50% + 6px);top:9px;width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 2px #4F80EC}
+.side.open .sst{justify-content:flex-start;padding:0 14px}.side.open .sst i{left:30px}
+.sst small{display:block;font-size:11px;color:#DCE8FF}
+.side .nav{display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:none;flex:1;margin:0 -12px;padding:4px 12px}
+.side .nav::-webkit-scrollbar{display:none}
+.side .nav .grp{display:block;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.16);margin-top:6px}
+.side .nav .grp:first-child{border-top:0;margin-top:0}
+.side.open .nav .grp{text-align:left;padding-left:14px}
+.side .nav a,.side .out{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0;border-radius:16px;color:#fff;text-decoration:none;font-weight:500;transition:background .2s,color .2s,box-shadow .2s}
+.side.open .nav a,.side.open .out{justify-content:flex-start;padding:0 16px}
+.side .nav a svg,.side .out svg{width:22px;height:22px;flex:none}
+.side .nav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.side .nav a.on{background:#fff;color:#2557D6;box-shadow:0 0 0 5px rgba(255,255,255,.3),0 10px 20px rgba(20,50,140,.28)}
+.side .nav a.on::before{content:none}
+.side .nav a.on svg{color:#2557D6}
+.side .bdg{position:absolute;right:10px;top:6px;margin:0;background:#EF4444;color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 6px;border:2px solid #4A7BEA}
+.side.open .bdg{position:static;margin-left:auto;border:0}
+.side .out{margin-top:6px;color:#FFD3DD;border-top:1px solid rgba(255,255,255,.16);border-radius:0 0 18px 18px;padding-top:6px}
+.side .out:hover{background:rgba(255,255,255,.12)}
+.side:not(.open) .nav{overflow:visible}
+.side:not(.open) [data-t]:hover::after{content:attr(data-t);position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);background:#0F172A;color:#fff;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px rgba(15,23,42,.25);z-index:20}
+@media(max-width:860px){
+.side{position:static;margin:0;width:auto!important;height:auto;min-height:0;border-radius:0 0 22px 22px;flex-direction:row;align-items:center;padding:8px 10px;gap:6px}
+.stog,.sav,.side .nav .grp,.side .out{display:none}
+.sst{margin:0;width:46px;flex:none}
+.side .nav{flex-direction:row;overflow-x:auto!important;margin:0;padding:6px 4px;gap:4px}
+.side .nav a{min-width:48px;min-height:46px;flex:none}
+.side .tx{display:none}
+.side [data-t]:hover::after{content:none!important}
+}
 </style>
 </head>
 <body>
@@ -298,23 +340,26 @@ table{font-size:13px}th,td{padding:8px 4px}
 
 
 <div class="app" id="app">
-<aside class="side">
-<a class="brand" href="index.html"><svg width="38" height="38" style="color:#fff"><use href="#logo"/></svg><div><b>LexScan TI</b><small>Contratos informáticos</small></div></a>
+<aside class="side" id="side">
+<button type="button" class="stog" id="stog" aria-label="Mostrar nombres del menú" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+<div class="sav"><span class="avc" id="avIni">MR</span><div class="sinfo"><b id="whoName">María Rivas</b><span id="whoRole">Responsable de TI · Empresa Demo S.A. de C.V.</span></div></div>
+<a class="sst" href="index.html" data-t="LexScan TI · sistema en línea"><svg width="22" height="22"><use href="#logo"/></svg><i></i><span class="tx">LexScan TI<small>Sistema en línea</small></span></a>
 <nav class="nav" id="nav">
-<span class="grp">Trabajo</span>
-<a href="#panel" data-k="panel"><svg><use href="#i-panel"/></svg>Panel</a>
-<a href="#subir" data-k="subir procesando"><svg><use href="#i-up"/></svg>Subir contrato</a>
-<a href="#contratos" data-k="contratos final"><svg><use href="#i-doc"/></svg>Mis contratos</a>
-<a href="#pendientes" data-k="pendientes informe revision"><svg><use href="#i-rev"/></svg>Revisiones pendientes<span class="bdg">3</span></a>
-<span class="grp">Administración</span>
-<a href="#bitacora" data-k="bitacora"><svg><use href="#i-log"/></svg>Bitácora</a>
-<a href="#ficha" data-k="ficha"><svg><use href="#i-info"/></svg>Ficha del sistema</a>
-<a href="#config" data-k="config"><svg><use href="#i-cog"/></svg>Configuración</a>
+<span class="grp">Principal</span>
+<a href="#panel" data-k="panel" data-t="Panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="tx">Panel</span></a>
+<a href="#subir" data-k="subir procesando" data-t="Subir contrato"><svg><use href="#i-up"/></svg><span class="tx">Subir contrato</span></a>
+<a href="#contratos" data-k="contratos final" data-t="Mis contratos"><svg><use href="#i-doc"/></svg><span class="tx">Mis contratos</span></a>
+<a href="#pendientes" data-k="pendientes informe revision" data-t="Revisiones pendientes"><svg><use href="#i-rev"/></svg><span class="tx">Revisiones pendientes</span><span class="bdg">3</span></a>
+<span class="grp">Gestión</span>
+<a href="#bitacora" data-k="bitacora" data-t="Bitácora"><svg><use href="#i-log"/></svg><span class="tx">Bitácora</span></a>
+<a href="#config" data-k="config" data-t="Configuración"><svg><use href="#i-cog"/></svg><span class="tx">Configuración</span></a>
+<span class="grp">General</span>
+<a href="#ficha" data-k="ficha" data-t="Ficha del sistema"><svg><use href="#i-info"/></svg><span class="tx">Ficha del sistema</span></a>
 </nav>
-<div class="who"><b id="whoName">María Rivas</b><span id="whoRole">Responsable de TI · Empresa Demo S.A. de C.V.</span></div>
+<a class="out" href="index.html" data-t="Volver a la página de inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span class="tx">Volver al inicio</span></a>
 </aside>
 <div class="main">
-<header class="top"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar contrato o cláusula…</span><kbd>Ctrl + K</kbd></div><span class="pill t" style="margin-left:auto">Modelo v2.3 · Base legal al 15/11/2026</span><button type="button" class="ibtn demo" aria-label="Notificaciones" data-msg="Notificación (demo): 1 contrato vence hoy para revisión."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button><button type="button" class="av demo" aria-label="Cuenta de María Rivas" data-msg="Cuenta (demo): María Rivas · Responsable de TI."><span>MR</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></header>
+<header class="top"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar contrato o cláusula…</span><kbd>Ctrl + K</kbd></div><span class="pill t" style="margin-left:auto">Modelo v2.3 · Base legal al 15/11/2026</span><button type="button" class="ibtn demo" aria-label="Notificaciones" data-msg="Notificación (demo): 1 contrato vence hoy para revisión."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button><button type="button" class="av demo" aria-label="Cuenta de María Rivas" data-msg="Cuenta (demo): María Rivas · Responsable de TI."><span id="topAv">MR</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></header>
 <div class="content">
 
 <!-- 1. PANEL -->
@@ -676,9 +721,16 @@ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset
 const fi=F.indexOf(h);steps.hidden=fi<0;steps.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i==fi);a.classList.toggle('done',i<fi)});
 const u=users[h]||["María Rivas","Responsable de TI · Empresa Demo S.A. de C.V."];
 document.getElementById('whoName').textContent=u[0];document.getElementById('whoRole').textContent=u[1];
+const pn=u[0].replace(/^Lic\. /,'').split(' '),ii=(pn[0][0]+pn[pn.length-1][0]).toUpperCase();
+document.getElementById('avIni').textContent=ii;document.getElementById('topAv').textContent=ii;
 document.title=(names[flow.indexOf(h)]||h.charAt(0).toUpperCase()+h.slice(1))+" · LexScan TI";
 window.scrollTo(0,0);};
 addEventListener('hashchange',go);go();
+// menú lateral: desplegar u ocultar los nombres (se recuerda en este navegador)
+const side=document.getElementById('side'),stog=document.getElementById('stog');
+const setSide=o=>{side.classList.toggle('open',o);stog.setAttribute('aria-expanded',o);stog.setAttribute('aria-label',o?'Ocultar nombres del menú':'Mostrar nombres del menú');try{localStorage.setItem('lx-side',o?'1':'0')}catch(e){}};
+let so=false;try{so=localStorage.getItem('lx-side')==='1'}catch(e){}
+setSide(so);stog.addEventListener('click',()=>setSide(!side.classList.contains('open')));
 document.querySelectorAll('.demo').forEach(b=>b.addEventListener('click',()=>say(b.dataset.msg)));
 document.querySelectorAll('.fc .acts .btn').forEach(b=>b.addEventListener('click',()=>{
 const card=b.closest('.fc');let s=card.querySelector('.status');
