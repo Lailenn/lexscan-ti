@@ -275,17 +275,17 @@ table{font-size:13px}th,td{padding:8px 4px}
 @media(prefers-reduced-motion:reduce){.dz .cloud{animation:none}}
 /* ===== menú lateral flotante ===== */
 .app{grid-template-columns:auto minmax(0,1fr)}
-.side{position:sticky;top:14px;align-self:start;margin:14px 0 14px 14px;height:calc(100vh - 62px);min-height:560px;width:88px;border-radius:30px;background:linear-gradient(180deg,#5C8DF2 0%,#3F72E6 55%,#3563D9 100%);padding:18px 12px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;box-shadow:0 18px 40px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:width .3s cubic-bezier(.4,0,.2,1);z-index:6}
+.side{position:sticky;top:14px;align-self:start;margin:14px 0 14px 14px;height:calc(100vh - 62px);min-height:560px;width:88px;border-radius:30px;background:linear-gradient(180deg,#2A5BD7 0%,#1F48C2 55%,#1A3A9E 100%);padding:18px 12px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;box-shadow:0 18px 40px rgba(30,64,175,.38),inset 0 1px 0 rgba(255,255,255,.25);transition:width .3s cubic-bezier(.4,0,.2,1);z-index:6}
 .side.open{width:276px}
 .stog{position:absolute;right:-17px;top:46px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#2557D6;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(15,23,42,.18);transition:transform .3s;z-index:2}
 .side.open .stog{transform:rotate(180deg)}
 .sav{display:flex;align-items:center;gap:12px;padding:0 2px 12px;border-bottom:1px solid rgba(255,255,255,.18)}
-.avc{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#1E3A8A,#2557D6);font-weight:700;font-size:20px;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.avc{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#3B82F6,#1E3A8A);font-weight:700;font-size:20px;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
 .sinfo,.side .tx{opacity:0;width:0;overflow:hidden;white-space:nowrap;transition:opacity .2s}
 .side.open .sinfo,.side.open .tx{opacity:1;width:auto}
 .sinfo b{display:block;font-size:15px}.sinfo span{display:block;font-size:11.5px;color:#DCE8FF;white-space:normal;line-height:1.3;max-width:150px}
 .sst{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;margin:6px 4px 4px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none}
-.sst i{position:absolute;left:calc(50% + 6px);top:9px;width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 2px #4F80EC}
+.sst i{position:absolute;left:calc(50% + 6px);top:9px;width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 2px #2453CC}
 .side.open .sst{justify-content:flex-start;padding:0 14px}.side.open .sst i{left:30px}
 .sst small{display:block;font-size:11px;color:#DCE8FF}
 .side .nav{display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:none;flex:1;margin:0 -12px;padding:4px 12px}
@@ -300,7 +300,7 @@ table{font-size:13px}th,td{padding:8px 4px}
 .side .nav a.on{background:#fff;color:#2557D6;box-shadow:0 0 0 5px rgba(255,255,255,.3),0 10px 20px rgba(20,50,140,.28)}
 .side .nav a.on::before{content:none}
 .side .nav a.on svg{color:#2557D6}
-.side .bdg{position:absolute;right:10px;top:6px;margin:0;background:#EF4444;color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 6px;border:2px solid #4A7BEA}
+.side .bdg{position:absolute;right:10px;top:6px;margin:0;background:#EF4444;color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 6px;border:2px solid #2350C8}
 .side.open .bdg{position:static;margin-left:auto;border:0}
 .side .out{margin-top:6px;color:#FFD3DD;border-top:1px solid rgba(255,255,255,.16);border-radius:0 0 18px 18px;padding-top:6px}
 .side .out:hover{background:rgba(255,255,255,.12)}
@@ -315,6 +315,12 @@ table{font-size:13px}th,td{padding:8px 4px}
 .side .tx{display:none}
 .side [data-t]:hover::after{content:none!important}
 }
+.side:not(.open) .sav,.side:not(.open) .nav a,.side:not(.open) .out,.side:not(.open) .sst{gap:0}
+.side:not(.open) .sav{justify-content:center;padding-inline:0}
+.side:not(.open) .sst{margin-inline:2px}
+.side .nav a:focus{outline:none}
+.side .nav a:focus-visible,.side .out:focus-visible,.side .sst:focus-visible,.stog:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
+.side .nav a.on{color:#1D4ED8}.side .nav a.on svg{color:#1D4ED8}
 </style>
 </head>
 <body>
